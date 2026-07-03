@@ -16,7 +16,7 @@ How to install bpm.
 
 To get started with BPM, install bpm and set up your first code.
 
-### [Bpm Guide](commands/bpm.md)
+### [Bpm Guide](bpm_command.md)
 
 The guide will give you all you need to know about how to use BPM to develop Orix packages.
 
