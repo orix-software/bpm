@@ -28,7 +28,7 @@ nav:
         - 1.5. project bpm.tml explanations: bpm_tml.md
         - 1.6. Main bpm.tml explanations: bpm_tml_main.md
         - 1.7. Changelog: changelog.md
-    - 2. Bpm Guide:
+    - 2. Mort details for bpm commands:
         - 2.1 bpm plugins: commands/bpm_plugins.md
         - 2.2 bpm config: commands/bpm_config.md
         - 2.3 bpm doc: commands/bpm_doc.md
