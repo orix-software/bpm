@@ -5,14 +5,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>1.5. bpm.tml explanations - bpm v2025.4 DOCUMENTATION</title>
+    <title>1.5. project bpm.tml explanations - bpm v2026.3 DOCUMENTATION</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "1.5. bpm.tml explanations";
+        var mkdocs_page_name = "1.5. project bpm.tml explanations";
         var mkdocs_page_input_path = "bpm_tml.md";
         var mkdocs_page_url = null;
       </script>
@@ -30,7 +30,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> bpm v2025.4 DOCUMENTATION
+          <a href=".." class="icon icon-home"> bpm v2026.3 DOCUMENTATION
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
@@ -49,73 +49,143 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../tutorial/">1.4. Tutorial</a>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.5. bpm.tml explanations</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.5. project bpm.tml explanations</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#package-section">Package section</a>
+    <li class="toctree-l2"><a class="reference internal" href="#package-section">[package] Section</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#documentation">documentation</a>
+    <li class="toctree-l3"><a class="reference internal" href="#parameters">Parameters</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#orix_minimal_kernel_version">orix_minimal_kernel_version</a>
+    <li class="toctree-l3"><a class="reference internal" href="#parameter-details">Parameter Details</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#name">name</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#enable_publish">enable_publish</a>
+    <li class="toctree-l4"><a class="reference internal" href="#version">version</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#enable_build">enable_build</a>
+    <li class="toctree-l4"><a class="reference internal" href="#codetype">codetype</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#lib">lib</a>
+    <li class="toctree-l4"><a class="reference internal" href="#templatecode">templatecode</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#rom_compatible">rom_compatible</a>
+    <li class="toctree-l4"><a class="reference internal" href="#pathsrc">pathsrc</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#name">name</a>
+    <li class="toctree-l4"><a class="reference internal" href="#documentation">documentation</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#version">version</a>
+    <li class="toctree-l4"><a class="reference internal" href="#mike_management">mike_management</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#authors">authors</a>
+    <li class="toctree-l4"><a class="reference internal" href="#enable_publish">enable_publish</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#license">license</a>
+    <li class="toctree-l4"><a class="reference internal" href="#enable_build">enable_build</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#edition">edition</a>
+    <li class="toctree-l4"><a class="reference internal" href="#lib">lib</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#cpu">cpu</a>
+    <li class="toctree-l4"><a class="reference internal" href="#rom_compatible">rom_compatible</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#readme">readme</a>
+    <li class="toctree-l4"><a class="reference internal" href="#authors">authors</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#repository">repository</a>
+    <li class="toctree-l4"><a class="reference internal" href="#license">license</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#description">description</a>
+    <li class="toctree-l4"><a class="reference internal" href="#edition">edition</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#md2hlp">md2hlp</a>
+    <li class="toctree-l4"><a class="reference internal" href="#cpu">cpu</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#docsfolder">docsfolder</a>
+    <li class="toctree-l4"><a class="reference internal" href="#readme">readme</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#homepage">homepage</a>
+    <li class="toctree-l4"><a class="reference internal" href="#repository">repository</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#buildfolder">buildfolder</a>
+    <li class="toctree-l4"><a class="reference internal" href="#description">description</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#packagetype">packagetype</a>
+    <li class="toctree-l4"><a class="reference internal" href="#homepage">homepage</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#codetype">codetype</a>
+    <li class="toctree-l4"><a class="reference internal" href="#buildfolder">buildfolder</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#templatecode">templatecode</a>
+    <li class="toctree-l4"><a class="reference internal" href="#packagetype">packagetype</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#pathsrc">pathsrc</a>
+    <li class="toctree-l4"><a class="reference internal" href="#oricutron_path">oricutron_path</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#oricutron_replace_autoboot_run">oricutron_replace_autoboot_run</a>
+    <li class="toctree-l4"><a class="reference internal" href="#oricutron_replace_autoboot_run">oricutron_replace_autoboot_run</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#asm_bin_tpl_version">asm_bin_tpl_version</a>
+    <li class="toctree-l4"><a class="reference internal" href="#default_rom_oricutron_for_code">default_rom_oricutron_for_code</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#asm_rom_tpl_version">asm_rom_tpl_version</a>
+    <li class="toctree-l4"><a class="reference internal" href="#orixsdk_version">orixsdk_version</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#orixsdk_version">orixsdk_version</a>
+    <li class="toctree-l4"><a class="reference internal" href="#asm_bin_tpl_version">asm_bin_tpl_version</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#default_github_action_version">default_github_action_version</a>
+    <li class="toctree-l4"><a class="reference internal" href="#asm_rom_tpl_version">asm_rom_tpl_version</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#default_generatedoc_version">default_generatedoc_version</a>
+    <li class="toctree-l4"><a class="reference internal" href="#default_github_action_version">default_github_action_version</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#orix_run_pre_script">orix_run_pre_script</a>
+    <li class="toctree-l4"><a class="reference internal" href="#default_generatedoc_version">default_generatedoc_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#orix_minimal_kernel_version">orix_minimal_kernel_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#orix_run_pre_script">orix_run_pre_script</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#md2hlp">md2hlp</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#web_doc_command">web_doc_command</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#docsfolder">docsfolder</a>
     </li>
         </ul>
     </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bin-section-array-of-tables">[[bin]] Section (Array of Tables)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#parameters_1">Parameters</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#example">Example</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dynamic-lib-section-array-of-tables">[[dynamic-lib]] Section (Array of Tables)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#parameters_2">Parameters</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#example_1">Example</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dependencies-section-table">[dependencies] Section (Table)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#format">Format</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#managing-dependencies">Managing Dependencies</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#srcfolders-section-table">[srcfolders] Section (Table)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#format_1">Format</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#complete-example">Complete Example</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#code-types">Code Types</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#template-types">Template Types</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#special-notes">Special Notes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#configuration-management">Configuration Management</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setting-project-configuration-parameters">Setting Project Configuration Parameters</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#adding-project-sections">Adding Project Sections</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#file-location">File Location</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a>
+    </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bpm_tml_main/">1.6. Main bpm.tml explanations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../changelog/">1.7. Changelog</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">2. Bpm Guide</span></p>
@@ -178,7 +248,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">bpm v2025.4 DOCUMENTATION</a>
+          <a href="..">bpm v2026.3 DOCUMENTATION</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -186,7 +256,7 @@
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">1. Getting Started</li>
-      <li class="breadcrumb-item active">1.5. bpm.tml explanations</li>
+      <li class="breadcrumb-item active">1.5. project bpm.tml explanations</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -195,75 +265,833 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="bpmtml-explanations">bpm.tml explanations</h1>
-<h2 id="package-section">Package section</h2>
-<h3 id="documentation">documentation</h3>
-<p>Value : url of the documentation</p>
-<p>documentation = "https://orix-software.github.io/bms/"</p>
-<h3 id="orix_minimal_kernel_version">orix_minimal_kernel_version</h3>
-<p>Minimal kernel version. Example value : 2024.1</p>
-<h3 id="enable_publish">enable_publish</h3>
-<p>True or False</p>
-<h3 id="enable_build">enable_build</h3>
-<p>True or False</p>
-<h3 id="lib">lib</h3>
-<p>True or False</p>
-<h3 id="rom_compatible">rom_compatible</h3>
-<p>True or False</p>
-<h3 id="name">name</h3>
-<p>name = "bms"</p>
-<h3 id="version">version</h3>
-<p>version = "2025.3"</p>
-<h3 id="authors">authors</h3>
-<p>authors = [ "nobody@nobody.fr",]</p>
-<h3 id="license">license</h3>
-<p>license = "MIT OR Apache-2.0"</p>
-<h3 id="edition">edition</h3>
-<p>edition = "2018"</p>
-<h3 id="cpu">cpu</h3>
-<p>cpu = "6502"</p>
-<h3 id="readme">readme</h3>
-<p>readme = "README.md"</p>
-<h3 id="repository">repository</h3>
-<p>repository = "https://github.com/orix-software/bms"</p>
-<h3 id="description">description</h3>
-<p>description = "banking management https://orix-software.github.io/bms/api/"</p>
-<h3 id="md2hlp">md2hlp</h3>
-<p>md2hlp = "yes"</p>
-<h3 id="docsfolder">docsfolder</h3>
-<p>docsfolder = "mkdocs/docs/"</p>
-<h3 id="homepage">homepage</h3>
-<p>homepage = "https://orix-software.github.io/bms/"</p>
-<h3 id="buildfolder">buildfolder</h3>
-<p>buildfolder</p>
-<h3 id="packagetype">packagetype</h3>
-<p>packagetype</p>
-<h3 id="codetype">codetype</h3>
-<p>codetype</p>
-<h3 id="templatecode">templatecode</h3>
-<p>templatecode</p>
-<h3 id="pathsrc">pathsrc</h3>
-<p>pathsrc = "src"</p>
-<h3 id="oricutron_replace_autoboot_run">oricutron_replace_autoboot_run</h3>
-<p>oricutron_replace_autoboot_run = "True"</p>
-<h3 id="asm_bin_tpl_version">asm_bin_tpl_version</h3>
-<p>asm_bin_tpl_version = "2024.4"</p>
-<h3 id="asm_rom_tpl_version">asm_rom_tpl_version</h3>
-<p>asm_rom_tpl_version = "2024.4"</p>
-<h3 id="orixsdk_version">orixsdk_version</h3>
-<p>orixsdk_version</p>
-<h3 id="default_github_action_version">default_github_action_version</h3>
-<p>default_github_action_version = "2024.4"</p>
-<h3 id="default_generatedoc_version">default_generatedoc_version</h3>
-<p>default_generatedoc_version = "2025.4"</p>
-<h3 id="orix_run_pre_script">orix_run_pre_script</h3>
-<p>orix_run_pre_script = "scripts/starting.sub"</p>
+                <h1 id="project-configuration-file-bpmtml">Project Configuration File (bpm.tml)</h1>
+<p>Each BPM project has its own configuration file named <code>bpm.tml</code> located in the project root directory. This file contains project-specific settings.</p>
+<p><strong>File format:</strong> TOML</p>
+<hr />
+<h2 id="package-section"><code>[package]</code> Section</h2>
+<p>The package section contains all project metadata and configuration parameters.</p>
+<h3 id="parameters">Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>-</td>
+<td>Project name</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>-</td>
+<td>Project version (format: YYYY.M.M)</td>
+</tr>
+<tr>
+<td><code>codetype</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>-</td>
+<td>Code type: <code>bin</code> (binary), <code>lib</code> (library), <code>rom</code>, <code>bank_kernel_module</code></td>
+</tr>
+<tr>
+<td><code>templatecode</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>""</code></td>
+<td>Template code type (asm_bin_tpl, asm_rom_tpl)</td>
+</tr>
+<tr>
+<td><code>pathsrc</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>"src"</code></td>
+<td>Source code directory</td>
+</tr>
+<tr>
+<td><code>documentation</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>""</code></td>
+<td>URL to project documentation</td>
+</tr>
+<tr>
+<td><code>mike_management</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>"False"</code></td>
+<td>Enable Mike for documentation deployment</td>
+</tr>
+<tr>
+<td><code>enable_publish</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>"True"</code></td>
+<td>Enable package publishing</td>
+</tr>
+<tr>
+<td><code>enable_build</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>"True"</code></td>
+<td>Enable project building</td>
+</tr>
+<tr>
+<td><code>lib</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>"True"</code></td>
+<td>Project contains library code</td>
+</tr>
+<tr>
+<td><code>rom_compatible</code></td>
+<td>boolean</td>
+<td>No</td>
+<td><code>"False"</code></td>
+<td>Project is ROM compatible</td>
+</tr>
+<tr>
+<td><code>authors</code></td>
+<td>array</td>
+<td>No</td>
+<td>-</td>
+<td>List of authors (email addresses)</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Project license (MIT, Apache-2.0, etc.)</td>
+</tr>
+<tr>
+<td><code>edition</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Edition/year</td>
+</tr>
+<tr>
+<td><code>cpu</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>"6502"</code></td>
+<td>Target CPU architecture</td>
+</tr>
+<tr>
+<td><code>readme</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Path to README file</td>
+</tr>
+<tr>
+<td><code>repository</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Project repository URL</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Project description</td>
+</tr>
+<tr>
+<td><code>homepage</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Project homepage URL</td>
+</tr>
+<tr>
+<td><code>buildfolder</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>"build"</code></td>
+<td>Build output directory</td>
+</tr>
+<tr>
+<td><code>packagetype</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>"tgz"</code></td>
+<td>Package type (tgz)</td>
+</tr>
+<tr>
+<td><code>oricutron_path</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Override main config's oricutron_path for this project</td>
+</tr>
+<tr>
+<td><code>oricutron_replace_autoboot_run</code></td>
+<td>boolean</td>
+<td>No</td>
+<td>-</td>
+<td>Override main config's oricutron_replace_autoboot_run</td>
+</tr>
+<tr>
+<td><code>default_rom_oricutron_for_code</code></td>
+<td>integer</td>
+<td>No</td>
+<td>-</td>
+<td>Override main config's default_rom_oricutron_for_code</td>
+</tr>
+<tr>
+<td><code>orixsdk_version</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Version of orixsdk to use</td>
+</tr>
+<tr>
+<td><code>asm_bin_tpl_version</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Version of asm_bin_tpl plugin</td>
+</tr>
+<tr>
+<td><code>asm_rom_tpl_version</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Version of asm_rom_tpl plugin</td>
+</tr>
+<tr>
+<td><code>default_github_action_version</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Version of github_action plugin</td>
+</tr>
+<tr>
+<td><code>default_generatedoc_version</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Version of generatedoc plugin</td>
+</tr>
+<tr>
+<td><code>orix_minimal_kernel_version</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Minimum kernel version required</td>
+</tr>
+<tr>
+<td><code>orix_run_pre_script</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>""</code></td>
+<td>Path to pre-run script (executed before project in Oricutron)</td>
+</tr>
+<tr>
+<td><code>md2hlp</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>"yes"</code></td>
+<td>Enable md2hlp (yes/no)</td>
+</tr>
+<tr>
+<td><code>web_doc_command</code></td>
+<td>string</td>
+<td>No</td>
+<td><code>"mkdocs build"</code></td>
+<td>Command to generate HTML documentation</td>
+</tr>
+<tr>
+<td><code>docsfolder</code></td>
+<td>string</td>
+<td>No</td>
+<td>-</td>
+<td>Documentation source folder</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parameter-details">Parameter Details</h3>
+<h4 id="name"><code>name</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> Yes<br />
+<strong>Description:</strong> The name of your project. This will be used for package naming and identification.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">name = &quot;myproject&quot;
+</code></pre>
+<hr />
+<h4 id="version"><code>version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> Yes<br />
+<strong>Description:</strong> The version of your project. Follows the format YYYY.M.M (Year.Month.Minor).<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">version = &quot;2025.1&quot;
+</code></pre>
+<hr />
+<h4 id="codetype"><code>codetype</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> Yes<br />
+<strong>Description:</strong> The type of code your project produces.<br />
+<strong>Values:</strong>
+- <code>bin</code>: Standard binary executable
+- <code>lib</code>: Library
+- <code>rom</code>: ROM cartridge
+- <code>bank_kernel_module</code>: Banked kernel module</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-toml">codetype = &quot;bin&quot;
+</code></pre>
+<hr />
+<h4 id="templatecode"><code>templatecode</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> The template type used for your project.<br />
+<strong>Values:</strong>
+- <code>asm_bin_tpl</code>: Assembly binary template
+- <code>asm_rom_tpl</code>: Assembly ROM template</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-toml">templatecode = &quot;asm_bin_tpl&quot;
+</code></pre>
+<hr />
+<h4 id="pathsrc"><code>pathsrc</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"src"</code><br />
+<strong>Description:</strong> The directory containing your source code files.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">pathsrc = &quot;src&quot;
+</code></pre>
+<hr />
+<h4 id="documentation"><code>documentation</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> URL to your project's documentation.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">documentation = &quot;https://orix-software.github.io/myproject/&quot;
+</code></pre>
+<hr />
+<h4 id="mike_management"><code>mike_management</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> <code>"False"</code><br />
+<strong>Description:</strong> Enable Mike for documentation deployment. Mike is a Python-based static site generator that can deploy documentation to multiple branches.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">mike_management = &quot;False&quot;
+</code></pre>
+<hr />
+<h4 id="enable_publish"><code>enable_publish</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> <code>"True"</code><br />
+<strong>Description:</strong> Enable package publishing to the repository. Set to <code>False</code> to prevent accidental publishing.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">enable_publish = &quot;True&quot;
+</code></pre>
+<hr />
+<h4 id="enable_build"><code>enable_build</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> <code>"True"</code><br />
+<strong>Description:</strong> Enable project building. Set to <code>False</code> to disable the build process.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">enable_build = &quot;True&quot;
+</code></pre>
+<hr />
+<h4 id="lib"><code>lib</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> <code>"True"</code><br />
+<strong>Description:</strong> Indicates whether the project contains library code.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">lib = &quot;True&quot;
+</code></pre>
+<hr />
+<h4 id="rom_compatible"><code>rom_compatible</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> <code>"False"</code><br />
+<strong>Description:</strong> Indicates whether the project is ROM compatible.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">rom_compatible = &quot;False&quot;
+</code></pre>
+<hr />
+<h4 id="authors"><code>authors</code></h4>
+<p><strong>Type:</strong> array<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> List of authors with their email addresses.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">authors = [ &quot;author@example.com&quot;, &quot;contributor@domain.org&quot;]
+</code></pre>
+<hr />
+<h4 id="license"><code>license</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> The software license for your project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">license = &quot;MIT&quot;
+</code></pre>
+<hr />
+<h4 id="edition"><code>edition</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> The edition or year of your project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">edition = &quot;2025&quot;
+</code></pre>
+<hr />
+<h4 id="cpu"><code>cpu</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"6502"</code><br />
+<strong>Description:</strong> The target CPU architecture for your project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">cpu = &quot;6502&quot;
+</code></pre>
+<hr />
+<h4 id="readme"><code>readme</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> Path to your project's README file.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">readme = &quot;README.md&quot;
+</code></pre>
+<hr />
+<h4 id="repository"><code>repository</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> URL to your project's source code repository.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">repository = &quot;https://github.com/example/myproject&quot;
+</code></pre>
+<hr />
+<h4 id="description"><code>description</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> A short description of your project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">description = &quot;My Orix project for managing files&quot;
+</code></pre>
+<hr />
+<h4 id="homepage"><code>homepage</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Required:</strong> No<br />
+<strong>Description:</strong> URL to your project's homepage.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">homepage = &quot;https://example.com/myproject&quot;
+</code></pre>
+<hr />
+<h4 id="buildfolder"><code>buildfolder</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"build"</code><br />
+<strong>Description:</strong> The directory where build outputs will be placed.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">buildfolder = &quot;build&quot;
+</code></pre>
+<hr />
+<h4 id="packagetype"><code>packagetype</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"tgz"</code><br />
+<strong>Description:</strong> The type of package to create. Currently only tgz is supported.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">packagetype = &quot;tgz&quot;
+</code></pre>
+<hr />
+<h4 id="oricutron_path"><code>oricutron_path</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Override the main configuration's oricutron_path for this specific project. This is the full path to the Oricutron emulator binary.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">oricutron_path = &quot;/opt/oricutron/oricutron&quot;
+</code></pre>
+<p><strong>Note:</strong> This overrides the global <code>oricutron_path</code> setting from <code>~/.bpm/bpm</code>.</p>
+<hr />
+<h4 id="oricutron_replace_autoboot_run"><code>oricutron_replace_autoboot_run</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Override the main configuration's oricutron_replace_autoboot_run setting for this project. When set to <code>True</code>, BPM will replace Oricutron's autoboot configuration when running this project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">oricutron_replace_autoboot_run = &quot;True&quot;
+</code></pre>
+<hr />
+<h4 id="default_rom_oricutron_for_code"><code>default_rom_oricutron_for_code</code></h4>
+<p><strong>Type:</strong> integer<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Override the main configuration's default_rom_oricutron_for_code for this project. This specifies which ROM slot to use for code type projects.<br />
+- Values 1-42: ROM slots (e.g., <code>rom04</code>)
+- Values 43+: RAM slots (e.g., <code>ram01</code> for 43, <code>ram10</code> for 52)</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-toml">default_rom_oricutron_for_code = 4
+</code></pre>
+<hr />
+<h4 id="orixsdk_version"><code>orixsdk_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Version of the orixsdk plugin to use for this project. This overrides the default version specified in the main configuration file.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">orixsdk_version = &quot;2023.3.0&quot;
+</code></pre>
+<hr />
+<h4 id="asm_bin_tpl_version"><code>asm_bin_tpl_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Version of the asm_bin_tpl (Assembly Binary Template) plugin to use.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">asm_bin_tpl_version = &quot;2024.4&quot;
+</code></pre>
+<hr />
+<h4 id="asm_rom_tpl_version"><code>asm_rom_tpl_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Version of the asm_rom_tpl (Assembly ROM Template) plugin to use.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">asm_rom_tpl_version = &quot;2024.4&quot;
+</code></pre>
+<hr />
+<h4 id="default_github_action_version"><code>default_github_action_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Version of the github_action plugin to use for this project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_github_action_version = &quot;2024.4&quot;
+</code></pre>
+<hr />
+<h4 id="default_generatedoc_version"><code>default_generatedoc_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Version of the generatedoc plugin to use for this project.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_generatedoc_version = &quot;2025.1&quot;
+</code></pre>
+<hr />
+<h4 id="orix_minimal_kernel_version"><code>orix_minimal_kernel_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> Minimum kernel version required for this project to run.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">orix_minimal_kernel_version = &quot;2024.1&quot;
+</code></pre>
+<hr />
+<h4 id="orix_run_pre_script"><code>orix_run_pre_script</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> Path to a pre-run script that will be executed before the project in Oricutron. This script is added before the project command in the autoboot configuration.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">orix_run_pre_script = &quot;scripts/starting.sub&quot;
+</code></pre>
+<hr />
+<h4 id="md2hlp"><code>md2hlp</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"yes"</code><br />
+<strong>Description:</strong> Enable md2hlp documentation generation. Set to "yes" to enable, "no" to disable.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">md2hlp = &quot;yes&quot;
+</code></pre>
+<hr />
+<h4 id="web_doc_command"><code>web_doc_command</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"mkdocs build"</code><br />
+<strong>Description:</strong> Command to generate HTML documentation. This command will be executed when running <code>bpm doc</code>.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">web_doc_command = &quot;mkdocs build&quot;
+</code></pre>
+<hr />
+<h4 id="docsfolder"><code>docsfolder</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> -<br />
+<strong>Description:</strong> The folder containing your documentation source files.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">docsfolder = &quot;mkdocs/docs/&quot;
+</code></pre>
+<hr />
+<h2 id="bin-section-array-of-tables"><code>[[bin]]</code> Section (Array of Tables)</h2>
+<p>Defines binary executables to build. Multiple entries can be specified to build multiple binaries from your project.</p>
+<h3 id="parameters_1">Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Binary name (7 characters max for Orix compatibility)</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Path to source file (relative to project root)</td>
+</tr>
+<tr>
+<td><code>extra_args_&lt;name&gt;</code></td>
+<td>string</td>
+<td>No</td>
+<td>Extra arguments for this specific binary</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> Binary names should be 7 characters maximum for Orix compatibility. Use the <code>convert_binary_name_to_seven_chars()</code> function for automatic conversion.</p>
+<h3 id="example">Example</h3>
+<pre><code class="language-toml">[[bin]]
+name = &quot;main&quot;
+path = &quot;src/main.s&quot;
+
+[[bin]]
+name = &quot;helper&quot;
+path = &quot;src/helper.s&quot;
+</code></pre>
+<hr />
+<h2 id="dynamic-lib-section-array-of-tables"><code>[[dynamic-lib]]</code> Section (Array of Tables)</h2>
+<p>Defines dynamic libraries to build. Each entry specifies a dynamic library that your project provides.</p>
+<h3 id="parameters_2">Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Library name</td>
+</tr>
+<tr>
+<td><code>targetfilename_&lt;name&gt;</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Output filename for the library</td>
+</tr>
+<tr>
+<td><code>path_&lt;name&gt;</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Path to source file</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example_1">Example</h3>
+<pre><code class="language-toml">[[dynamic-lib]]
+name = &quot;mylib&quot;
+targetfilename_mylib = &quot;mylib.so&quot;
+path_mylib = &quot;src/mylib.s&quot;
+</code></pre>
+<hr />
+<h2 id="dependencies-section-table"><code>[dependencies]</code> Section (Table)</h2>
+<p>Lists project dependencies. Dependencies are other Orix packages required by this project. When you run <code>bpm install</code>, BPM will download and install all dependencies listed here.</p>
+<h3 id="format">Format</h3>
+<pre><code class="language-toml">[dependencies]
+orixsdk = &quot;2023.3.0&quot;
+curl = &quot;2024.1&quot;
+</code></pre>
+<h3 id="managing-dependencies">Managing Dependencies</h3>
+<ul>
+<li><strong>Add a dependency:</strong> <code>bpm add &lt;package&gt;@&lt;version&gt;</code></li>
+<li><strong>Remove a dependency:</strong> <code>bpm remove &lt;package&gt;</code></li>
+<li><strong>Install all dependencies:</strong> <code>bpm install</code></li>
+</ul>
+<hr />
+<h2 id="srcfolders-section-table"><code>[srcfolders]</code> Section (Table)</h2>
+<p>Defines additional source folders to include in the build process. This allows you to organize your source code across multiple directories.</p>
+<h3 id="format_1">Format</h3>
+<pre><code class="language-toml">[srcfolders]
+src = &quot;src&quot;
+tests = &quot;tests&quot;
+lib = &quot;lib&quot;
+</code></pre>
+<h3 id="usage">Usage</h3>
+<p>You can add source folders using the command:</p>
+<pre><code class="language-bash">bpm addsrc &lt;folder&gt;
+</code></pre>
+<hr />
+<h2 id="complete-example">Complete Example</h2>
+<pre><code class="language-toml">[package]
+name = &quot;myproject&quot;
+version = &quot;2025.1&quot;
+codetype = &quot;bin&quot;
+templatecode = &quot;asm_bin_tpl&quot;
+pathsrc = &quot;src&quot;
+authors = [ &quot;author@example.com&quot;,]
+license = &quot;MIT&quot;
+cpu = &quot;6502&quot;
+readme = &quot;README.md&quot;
+repository = &quot;https://github.com/example/myproject&quot;
+description = &quot;My Orix project&quot;
+homepage = &quot;https://example.com/myproject&quot;
+buildfolder = &quot;build&quot;
+packagetype = &quot;tgz&quot;
+orixsdk_version = &quot;2023.3.0&quot;
+oricutron_replace_autoboot_run = &quot;True&quot;
+orix_minimal_kernel_version = &quot;2024.1&quot;
+orix_run_pre_script = &quot;scripts/starting.sub&quot;
+md2hlp = &quot;yes&quot;
+web_doc_command = &quot;mkdocs build&quot;
+docsfolder = &quot;mkdocs/docs/&quot;
+
+[[bin]]
+name = &quot;main&quot;
+path = &quot;src/main.s&quot;
+
+[[bin]]
+name = &quot;helper&quot;
+path = &quot;src/helper.s&quot;
+
+[[dynamic-lib]]
+name = &quot;mylib&quot;
+targetfilename_mylib = &quot;mylib.so&quot;
+path_mylib = &quot;src/mylib.s&quot;
+
+[dependencies]
+orixsdk = &quot;2023.3.0&quot;
+curl = &quot;2024.1&quot;
+
+[srcfolders]
+main = &quot;src&quot;
+tests = &quot;tests&quot;
+</code></pre>
+<hr />
+<h2 id="code-types">Code Types</h2>
+<table>
+<thead>
+<tr>
+<th>Code Type</th>
+<th>Description</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bin</code></td>
+<td>Standard binary executable</td>
+<td>.o and relocated binary files</td>
+</tr>
+<tr>
+<td><code>lib</code></td>
+<td>Library</td>
+<td>.lib file</td>
+</tr>
+<tr>
+<td><code>rom</code></td>
+<td>ROM cartridge</td>
+<td>.rom file</td>
+</tr>
+<tr>
+<td><code>bank_kernel_module</code></td>
+<td>Banked kernel module</td>
+<td>Special module files</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="template-types">Template Types</h2>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asm_bin_tpl</code></td>
+<td>Assembly binary template</td>
+<td>Creating binary executables for Orix</td>
+</tr>
+<tr>
+<td><code>asm_rom_tpl</code></td>
+<td>Assembly ROM template</td>
+<td>Creating ROM cartridges for Orix</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="special-notes">Special Notes</h2>
+<ol>
+<li>
+<p><strong>Binary Names</strong>: For Orix compatibility, binary names should be 7 characters maximum. The <code>convert_binary_name_to_seven_chars()</code> function can automatically convert longer names.</p>
+</li>
+<li>
+<p><strong>Version Format</strong>: Versions should follow the format <code>YYYY.M.M</code> (Year.Month.Minor) for consistency across all Orix projects.</p>
+</li>
+<li>
+<p><strong>Plugin Versions</strong>: Default plugin versions are defined in the main configuration file (<code>~/.bpm/bpm</code>) but can be overridden per project in this file.</p>
+</li>
+<li>
+<p><strong>Path Overrides</strong>: Project-specific settings (like <code>oricutron_path</code>, <code>oricutron_replace_autoboot_run</code>, <code>default_rom_oricutron_for_code</code>) override the corresponding settings from the main configuration file.</p>
+</li>
+<li>
+<p><strong>Dynamic Libraries</strong>: Use the <code>bpm dynamiclib</code> command to manage dynamic library configurations (though this command appears to be commented out in the current version).</p>
+</li>
+</ol>
+<hr />
+<h2 id="configuration-management">Configuration Management</h2>
+<p>You can manage project configuration parameters using the <code>bpm config</code> command:</p>
+<h3 id="setting-project-configuration-parameters">Setting Project Configuration Parameters</h3>
+<pre><code class="language-bash"># Set project name
+bpm config set project name myproject
+
+# Set project version
+bpm config set project version 2025.1
+
+# Set code type
+bpm config set project codetype bin
+
+# Enable documentation generation
+bpm config set project md2hlp yes
+
+# Set pre-run script
+bpm config set project orix_run_pre_script scripts/setup.sub
+
+# Override oricutron path
+bpm config set project oricutron_path /custom/path/to/oricutron
+</code></pre>
+<h3 id="adding-project-sections">Adding Project Sections</h3>
+<pre><code class="language-bash"># Add a binary to build
+bpm config add project binary
+
+# Add a dynamic library
+bpm config add project dynamic-lib
+</code></pre>
+<hr />
+<h2 id="file-location">File Location</h2>
+<p>The project configuration file <code>bpm.tml</code> is located in the root directory of your BPM project.</p>
+<p><strong>Example:</strong></p>
+<pre><code>myproject/
+├── bpm.tml          # Project configuration file
+├── src/
+│   └── main.s
+├── README.md
+└── ...
+</code></pre>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="../bpm_command/">bpm_command.md</a> - Complete BPM commands reference</li>
+<li><a href="../bpm_tml_main/">bpm_tml_main.md</a> - Main configuration file reference</li>
+<li><a href="../installation/">Installation Guide</a></li>
+<li><a href="../getting_started/">Getting Started</a></li>
+</ul>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../tutorial/" class="btn btn-neutral float-left" title="1.4. Tutorial"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../why/" class="btn btn-neutral float-right" title="2.1. BPM Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../bpm_tml_main/" class="btn btn-neutral float-right" title="1.6. Main bpm.tml explanations">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -289,7 +1117,7 @@
       <span><a href="../tutorial/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../why/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../bpm_tml_main/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
