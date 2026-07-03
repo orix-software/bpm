@@ -145,7 +145,7 @@ bpm remove <package>
 
 **Example:**
 ```bash
-bpm remove orixsdk
+bpm remove sdllib
 ```
 
 ---
@@ -172,7 +172,7 @@ bpm search <package>
 
 **Example:**
 ```bash
-bpm search orixsdk
+bpm search sdl
 ```
 
 ---
@@ -187,13 +187,11 @@ bpm publish
 ```
 
 **Options:**
-- `pathtgz <filename>`: Specify the .tgz file to publish
 - `--alpha`: Publish to alpha repository instead of stable
 
 **Example:**
 ```bash
 bpm publish
-bpm publish pathtgz mypackage-1.0.0.tgz
 bpm publish --alpha
 ```
 
