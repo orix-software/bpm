@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>BPM Commands Reference - bpm v2025.4 DOCUMENTATION</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "BPM Commands Reference";
+        var mkdocs_page_input_path = "bpm_command.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> bpm v2025.4 DOCUMENTATION
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">1. Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">1.1. Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../installation/">1.2. Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../first_step/">1.3. First Steps with bpm</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/">1.4. Tutorial</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bpm_tml/">1.5. project bpm.tml explanations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bpm_tml_main/">1.5. Main bpm.tml explanations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2. Bpm Guide</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../why/">2.1. BPM Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.2 General Commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_plugins/">2.2.2. bpm plugins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_config/">2.2.3. bpm config</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.3 Build Commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_build/">2.3.1. bpm build</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_doc/">2.3.2. bpm doc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_run/">2.3.3. bpm run</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_package/">2.3.4. bpm package</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.4 Manifest Commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_add/">2.4.1. bpm add</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_remove/">2.4.2. bpm remove</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_update/">2.4.3. bpm update</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_list/">2.4.4. bpm list</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_new/">2.4.5. bpm new</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_search/">2.4.6. bpm search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_addsrc/">2.4.7. bpm addsrc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_install/">2.4.8. bpm install</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.5 publishing commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_publish/">2.5.1. bpm publish</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_unpublish/">2.5.2. bpm unpublish</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">bpm v2025.4 DOCUMENTATION</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">BPM Commands Reference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bpm-commands-reference">BPM Commands Reference</h1>
+<p>Complete reference for all BPM (Build and Package Manager) commands.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#command-details">Command Details</a></li>
+<li><a href="#environment-variables">Environment Variables</a></li>
+<li><a href="#return-codes">Return Codes</a></li>
+<li><a href="#see-also">See Also</a></li>
+</ul>
+<hr />
+<h2 id="commands">Commands</h2>
+<p>BPM (Build and Package Manager) provides the following commands:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bpm new</code></td>
+<td>Initialize a new Orix package in the current directory</td>
+</tr>
+<tr>
+<td><code>bpm build</code></td>
+<td>Build the project (compile and create binaries)</td>
+</tr>
+<tr>
+<td><code>bpm doc</code> / <code>bpm d</code></td>
+<td>Build project documentation</td>
+</tr>
+<tr>
+<td><code>bpm run</code></td>
+<td>Run the project in Oricutron emulator</td>
+</tr>
+<tr>
+<td><code>bpm list</code></td>
+<td>List all installed packages and dependencies</td>
+</tr>
+<tr>
+<td><code>bpm add &lt;package&gt;@&lt;version&gt;</code></td>
+<td>Add a dependency to the project's manifest file</td>
+</tr>
+<tr>
+<td><code>bpm remove &lt;package&gt;</code></td>
+<td>Remove a dependency from the project's manifest file</td>
+</tr>
+<tr>
+<td><code>bpm install</code></td>
+<td>Install all dependencies listed in the manifest file</td>
+</tr>
+<tr>
+<td><code>bpm search &lt;package&gt;</code></td>
+<td>Search for a package in the repository</td>
+</tr>
+<tr>
+<td><code>bpm publish</code></td>
+<td>Publish the current package to the repository</td>
+</tr>
+<tr>
+<td><code>bpm unpublish</code></td>
+<td>Remove a published package from the repository</td>
+</tr>
+<tr>
+<td><code>bpm plugins</code></td>
+<td>Manage plugins</td>
+</tr>
+<tr>
+<td><code>bpm config</code></td>
+<td>Manage configuration parameters</td>
+</tr>
+<tr>
+<td><code>bpm package</code></td>
+<td>Create a package (.tgz) from the built project</td>
+</tr>
+<tr>
+<td><code>bpm addsrc &lt;folder&gt;</code></td>
+<td>Add a source folder to the build manifest</td>
+</tr>
+<tr>
+<td><code>bpm update</code></td>
+<td>Update all dependencies and plugins to their latest versions</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="command-details">Command Details</h2>
+<h3 id="bpm-new"><code>bpm new</code></h3>
+<p>Initialize a new Orix package in the current directory. This command creates a new project structure with the necessary configuration files.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm new
+</code></pre>
+<hr />
+<h3 id="bpm-build"><code>bpm build</code></h3>
+<p>Build the project. Compiles all source files and creates the output binaries in the build folder.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm build
+</code></pre>
+<p><strong>Options:</strong>
+- The build process respects the <code>enable_build</code> setting in <code>bpm.tml</code></p>
+<hr />
+<h3 id="bpm-doc-or-bpm-d"><code>bpm doc</code> or <code>bpm d</code></h3>
+<p>Build project documentation. Uses mkdocs by default or the tool specified in the <code>web_doc_command</code> parameter of your <code>bpm.tml</code> file.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm doc
+# or
+bpm d
+</code></pre>
+<p><strong>Note:</strong> The documentation command is defined in your project's <code>bpm.tml</code> file with the <code>web_doc_command</code> parameter.</p>
+<hr />
+<h3 id="bpm-run"><code>bpm run</code></h3>
+<p>Run the project in Oricutron emulator. Uses the configuration from <code>oricutron_path</code> and <code>oricutron_replace_autoboot_run</code> parameters.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm run
+</code></pre>
+<p><strong>Options:</strong>
+- <code>--bin &lt;binary&gt;</code>: Specify which binary to run
+- <code>--verbose</code>: Enable verbose output</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm run --bin myapp
+bpm run --verbose
+</code></pre>
+<p><strong>Note:</strong> Requires Oricutron to be installed and configured (see <code>oricutron_path</code> in configuration files).</p>
+<hr />
+<h3 id="bpm-list"><code>bpm list</code></h3>
+<p>List all installed packages and dependencies for the current project.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm list
+</code></pre>
+<hr />
+<h3 id="bpm-add-packageversion"><code>bpm add &lt;package&gt;@&lt;version&gt;</code></h3>
+<p>Add a dependency to the project's manifest file (<code>bpm.tml</code>). The dependency will be listed in the <code>[dependencies]</code> section.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm add &lt;package&gt;@&lt;version&gt;
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm add orixsdk@2023.3.0
+bpm add curl@2024.1
+</code></pre>
+<p><strong>Note:</strong> After adding a dependency, run <code>bpm install</code> to download and install it.</p>
+<hr />
+<h3 id="bpm-remove-package"><code>bpm remove &lt;package&gt;</code></h3>
+<p>Remove a dependency from the project's manifest file.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm remove &lt;package&gt;
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm remove orixsdk
+</code></pre>
+<hr />
+<h3 id="bpm-install"><code>bpm install</code></h3>
+<p>Install all dependencies listed in the manifest file (<code>[dependencies]</code> section of <code>bpm.tml</code>). This will download the specified versions of each dependency and install them in the <code>~/.bpm/plugins/</code> directory.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm install
+</code></pre>
+<hr />
+<h3 id="bpm-search-package"><code>bpm search &lt;package&gt;</code></h3>
+<p>Search for a package in the Orix repository.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm search &lt;package&gt;
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm search orixsdk
+</code></pre>
+<hr />
+<h3 id="bpm-publish"><code>bpm publish</code></h3>
+<p>Publish the current package to the Orix repository (repo.orix.oric.org).</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm publish
+</code></pre>
+<p><strong>Options:</strong>
+- <code>pathtgz &lt;filename&gt;</code>: Specify the .tgz file to publish
+- <code>--alpha</code>: Publish to alpha repository instead of stable</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm publish
+bpm publish pathtgz mypackage-1.0.0.tgz
+bpm publish --alpha
+</code></pre>
+<p><strong>Note:</strong> Requires <code>BPM_PUBLISH_KEY</code> environment variable to be set. To get a publish key, send an email to jede[at]oric[dot]org.</p>
+<hr />
+<h3 id="bpm-unpublish"><code>bpm unpublish</code></h3>
+<p>Remove a published package from the repository.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm unpublish
+</code></pre>
+<p><strong>Options:</strong>
+- <code>--alpha</code>: Unpublish from alpha repository instead of stable</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm unpublish
+bpm unpublish --alpha
+</code></pre>
+<hr />
+<h3 id="bpm-plugins"><code>bpm plugins</code></h3>
+<p>Manage BPM plugins. Plugins extend BPM functionality with additional features.</p>
+<p><strong>Available plugins:</strong>
+- <code>md2hlp</code>: Build markdown into hlp file (text mode)
+- <code>orixsdk</code>: Useful ca65 macro for Orix and reloc binary (Mandatory for Orix projects)
+- <code>asm_bin_tpl</code>: Assembly binary template for Orix
+- <code>asm_rom_tpl</code>: Assembly ROM template for Orix
+- <code>github_action</code>: Template for github action
+- <code>generatedoc</code>: Tool to comment source code and generate markdown</p>
+<p><strong>Subcommands:</strong>
+- <code>bpm plugins list</code>: List all available plugins and their installation status
+- <code>bpm plugins install &lt;plugin&gt;</code>: Install a specific plugin
+- <code>bpm plugins update</code>: Update all plugins to their latest versions</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm plugins list
+bpm plugins install orixsdk
+bpm plugins update
+</code></pre>
+<hr />
+<h3 id="bpm-config"><code>bpm config</code></h3>
+<p>Manage configuration parameters for both main and project settings.</p>
+<p><strong>Subcommands:</strong>
+- <code>bpm config set main &lt;parameter&gt; &lt;value&gt;</code>: Set a main configuration parameter
+- <code>bpm config set project &lt;parameter&gt; &lt;value&gt;</code>: Set a project configuration parameter
+- <code>bpm config add project &lt;type&gt;</code>: Add a project configuration section</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm config set main oricutron_path /usr/local/bin/oricutron
+bpm config set project name myproject
+bpm config set project version 1.0.0
+bpm config add project binary
+</code></pre>
+<p><strong>Main configuration parameters:</strong>
+- <code>oricutron_path</code>: Path to Oricutron emulator binary
+- <code>oricutron_replace_autoboot_run</code>: Enable/disable autoboot replacement
+- <code>default_rom_oricutron_for_code</code>: Default ROM slot for code projects
+- <code>default_orixsdk_version</code>: Default orixsdk plugin version
+- <code>default_asm_bin_tpl_version</code>: Default asm_bin_tpl plugin version
+- <code>default_asm_rom_tpl_version</code>: Default asm_rom_tpl plugin version
+- <code>default_github_action_version</code>: Default github_action plugin version
+- <code>default_kernel_version</code>: Default kernel version
+- <code>default_generatedoc_version</code>: Default generatedoc plugin version</p>
+<p><strong>Project configuration parameters:</strong> See <a href="../bpm_tml/">bpm_tml.md</a> for complete list.</p>
+<hr />
+<h3 id="bpm-package"><code>bpm package</code></h3>
+<p>Create a package (.tgz) from the built project. This package can then be published or distributed.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm package
+</code></pre>
+<p><strong>Note:</strong> The package type is defined in <code>bpm.tml</code> with the <code>packagetype</code> parameter (default: tgz).</p>
+<hr />
+<h3 id="bpm-addsrc-folder"><code>bpm addsrc &lt;folder&gt;</code></h3>
+<p>Add a source folder to the build manifest. This allows you to include additional directories in the build process.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm addsrc &lt;folder&gt;
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm addsrc tests
+bpm addsrc lib
+</code></pre>
+<p><strong>Note:</strong> Added folders will appear in the <code>[srcfolders]</code> section of <code>bpm.tml</code>.</p>
+<hr />
+<h3 id="bpm-update"><code>bpm update</code></h3>
+<p>Update all dependencies and plugins to their latest versions.</p>
+<p><strong>Usage:</strong></p>
+<pre><code class="language-bash">bpm update
+</code></pre>
+<p><strong>Options:</strong>
+- <code>--force-update</code>: Force the update even if already up to date
+- <code>--replace-for-new-project</code>: When used with <code>--force-update</code>, install plugin versions for new projects</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">bpm update
+bpm update --force-update
+bpm update --force-update --replace-for-new-project
+</code></pre>
+<hr />
+<h2 id="environment-variables">Environment Variables</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BPM_PUBLISH_KEY</code></td>
+<td>Required for publishing packages to repo.orix.oric.org</td>
+<td>Yes (for publish)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>To get a publish key:</strong> Send an email to jede[at]oric[dot]org</p>
+<hr />
+<h2 id="return-codes">Return Codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Success</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Error (build failed, command not found, configuration error, etc.)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="../bpm_tml/">bpm_tml.md</a> - Project configuration file (<code>bpm.tml</code>) reference</li>
+<li><a href="../bpm_tml_main/">bpm_tml_main.md</a> - Main configuration file (<code>~/.bpm/bpm</code>) reference</li>
+<li><a href="../installation/">Installation Guide</a></li>
+<li><a href="../getting_started/">Getting Started</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

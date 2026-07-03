@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>1.5. Main bpm.tml explanations - bpm v2025.4 DOCUMENTATION</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "1.5. Main bpm.tml explanations";
+        var mkdocs_page_input_path = "bpm_tml_main.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> bpm v2025.4 DOCUMENTATION
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">1. Getting Started</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="..">1.1. Introduction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../installation/">1.2. Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../first_step/">1.3. First Steps with bpm</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/">1.4. Tutorial</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../bpm_tml/">1.5. project bpm.tml explanations</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">1.5. Main bpm.tml explanations</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#main-section">[main] Section</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#parameters">Parameters</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#parameter-details">Parameter Details</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#oricutron_path">oricutron_path</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#oricutron_replace_autoboot_run">oricutron_replace_autoboot_run</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_rom_oricutron_for_code">default_rom_oricutron_for_code</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#bpm_version">bpm_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#last_check_update">last_check_update</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_orixsdk_version">default_orixsdk_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_asm_bin_tpl_version">default_asm_bin_tpl_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_asm_rom_tpl_version">default_asm_rom_tpl_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_github_action_version">default_github_action_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_kernel_version">default_kernel_version</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#default_generatedoc_version">default_generatedoc_version</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#complete-example">Complete Example</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#configuration-management">Configuration Management</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#setting-main-configuration-parameters">Setting Main Configuration Parameters</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#file-location">File Location</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#see-also">See Also</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2. Bpm Guide</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../why/">2.1. BPM Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.2 General Commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_plugins/">2.2.2. bpm plugins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_config/">2.2.3. bpm config</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.3 Build Commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_build/">2.3.1. bpm build</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_doc/">2.3.2. bpm doc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_run/">2.3.3. bpm run</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_package/">2.3.4. bpm package</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.4 Manifest Commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_add/">2.4.1. bpm add</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_remove/">2.4.2. bpm remove</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_update/">2.4.3. bpm update</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_list/">2.4.4. bpm list</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_new/">2.4.5. bpm new</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_search/">2.4.6. bpm search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_addsrc/">2.4.7. bpm addsrc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_install/">2.4.8. bpm install</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >2.5 publishing commands</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_publish/">2.5.1. bpm publish</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../commands/bpm_unpublish/">2.5.2. bpm unpublish</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">bpm v2025.4 DOCUMENTATION</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">1. Getting Started</li>
+      <li class="breadcrumb-item active">1.5. Main bpm.tml explanations</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="main-configuration-file-bpm">Main Configuration File (bpm)</h1>
+<p>The main configuration file is located at <code>~/.bpm/bpm</code> and contains global settings that apply to all BPM projects on the system.</p>
+<p><strong>File format:</strong> TOML</p>
+<hr />
+<h2 id="main-section"><code>[main]</code> Section</h2>
+<p>The main section contains all global configuration parameters for BPM.</p>
+<h3 id="parameters">Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oricutron_path</code></td>
+<td>string</td>
+<td><code>"oricutron"</code></td>
+<td>Path to the Oricutron emulator binary</td>
+</tr>
+<tr>
+<td><code>oricutron_replace_autoboot_run</code></td>
+<td>boolean</td>
+<td><code>"True"</code></td>
+<td>Whether to replace Oricutron's autoboot when running projects</td>
+</tr>
+<tr>
+<td><code>default_rom_oricutron_for_code</code></td>
+<td>integer</td>
+<td><code>4</code></td>
+<td>Default ROM slot for code type projects (1-42 for ROM, 43+ for RAM)</td>
+</tr>
+<tr>
+<td><code>bpm_version</code></td>
+<td>string</td>
+<td>BPM version</td>
+<td>Current BPM version (auto-updated)</td>
+</tr>
+<tr>
+<td><code>last_check_update</code></td>
+<td>string</td>
+<td><code>"0000-00-00"</code></td>
+<td>Date of last update check</td>
+</tr>
+<tr>
+<td><code>default_orixsdk_version</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td>Default version of orixsdk plugin</td>
+</tr>
+<tr>
+<td><code>default_asm_bin_tpl_version</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td>Default version of asm_bin_tpl plugin</td>
+</tr>
+<tr>
+<td><code>default_asm_rom_tpl_version</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td>Default version of asm_rom_tpl plugin</td>
+</tr>
+<tr>
+<td><code>default_github_action_version</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td>Default version of github_action plugin</td>
+</tr>
+<tr>
+<td><code>default_kernel_version</code></td>
+<td>string</td>
+<td><code>"2024.1"</code></td>
+<td>Default kernel version</td>
+</tr>
+<tr>
+<td><code>default_generatedoc_version</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td>Default version of generatedoc plugin</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parameter-details">Parameter Details</h3>
+<h4 id="oricutron_path"><code>oricutron_path</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"oricutron"</code><br />
+<strong>Description:</strong> Path to the Oricutron emulator binary. This is the full path to the Oricutron executable on your system.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">oricutron_path = &quot;/opt/oricutron/oricutron&quot;
+</code></pre>
+<p><strong>Note:</strong> This can be overridden per project in the project's <code>bpm.tml</code> file.</p>
+<hr />
+<h4 id="oricutron_replace_autoboot_run"><code>oricutron_replace_autoboot_run</code></h4>
+<p><strong>Type:</strong> boolean<br />
+<strong>Default:</strong> <code>"True"</code><br />
+<strong>Description:</strong> When set to <code>True</code>, BPM will replace Oricutron's autoboot configuration when running projects. Set to <code>False</code> to prevent this behavior.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">oricutron_replace_autoboot_run = &quot;True&quot;
+</code></pre>
+<hr />
+<h4 id="default_rom_oricutron_for_code"><code>default_rom_oricutron_for_code</code></h4>
+<p><strong>Type:</strong> integer<br />
+<strong>Default:</strong> <code>4</code><br />
+<strong>Description:</strong> Default ROM slot for code type projects. 
+- Values 1-42: ROM slots (e.g., <code>rom04</code>)
+- Values 43+: RAM slots (e.g., <code>ram01</code> for 43, <code>ram10</code> for 52)</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-toml">default_rom_oricutron_for_code = 4
+</code></pre>
+<p><strong>Note:</strong> This can be overridden per project in the project's <code>bpm.tml</code> file.</p>
+<hr />
+<h4 id="bpm_version"><code>bpm_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> Current BPM version<br />
+<strong>Description:</strong> The version of BPM installed. This is automatically updated by the system.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">bpm_version = &quot;2026.3.0&quot;
+</code></pre>
+<hr />
+<h4 id="last_check_update"><code>last_check_update</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"0000-00-00"</code><br />
+<strong>Description:</strong> Date of the last update check. Updated automatically when BPM checks for updates.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">last_check_update = &quot;2026-07-01&quot;
+</code></pre>
+<hr />
+<h4 id="default_orixsdk_version"><code>default_orixsdk_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> Default version of the orixsdk plugin to use for new projects. This is a mandatory plugin for Orix projects as it provides useful ca65 macros for Orix and relocatable binaries.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_orixsdk_version = &quot;2023.3.0&quot;
+</code></pre>
+<p><strong>Note:</strong> This can be overridden per project in the project's <code>bpm.tml</code> file using the <code>orixsdk_version</code> parameter.</p>
+<hr />
+<h4 id="default_asm_bin_tpl_version"><code>default_asm_bin_tpl_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> Default version of the asm_bin_tpl (Assembly Binary Template) plugin. This template provides a structure for creating binary executables for Orix.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_asm_bin_tpl_version = &quot;2024.4&quot;
+</code></pre>
+<hr />
+<h4 id="default_asm_rom_tpl_version"><code>default_asm_rom_tpl_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> Default version of the asm_rom_tpl (Assembly ROM Template) plugin. This template provides a structure for creating ROM cartridges for Orix.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_asm_rom_tpl_version = &quot;2024.4&quot;
+</code></pre>
+<hr />
+<h4 id="default_github_action_version"><code>default_github_action_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> Default version of the github_action plugin, which provides templates for GitHub Actions workflows.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_github_action_version = &quot;2024.4&quot;
+</code></pre>
+<hr />
+<h4 id="default_kernel_version"><code>default_kernel_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>"2024.1"</code><br />
+<strong>Description:</strong> Default kernel version to use. The kernel provides essential system calls and functionality for Orix applications.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_kernel_version = &quot;2024.1&quot;
+</code></pre>
+<p><strong>Note:</strong> Individual projects can specify a minimum required kernel version using <code>orix_minimal_kernel_version</code> in their <code>bpm.tml</code> file.</p>
+<hr />
+<h4 id="default_generatedoc_version"><code>default_generatedoc_version</code></h4>
+<p><strong>Type:</strong> string<br />
+<strong>Default:</strong> <code>""</code><br />
+<strong>Description:</strong> Default version of the generatedoc plugin, which is a tool to comment source code and generate markdown documentation.<br />
+<strong>Example:</strong></p>
+<pre><code class="language-toml">default_generatedoc_version = &quot;2025.1&quot;
+</code></pre>
+<hr />
+<h2 id="complete-example">Complete Example</h2>
+<pre><code class="language-toml">[main]
+oricutron_path = &quot;/opt/oricutron/oricutron&quot;
+oricutron_replace_autoboot_run = &quot;True&quot;
+default_rom_oricutron_for_code = 4
+bpm_version = &quot;2026.3.0&quot;
+last_check_update = &quot;2026-07-01&quot;
+default_orixsdk_version = &quot;2023.3.0&quot;
+default_asm_bin_tpl_version = &quot;2024.4&quot;
+default_asm_rom_tpl_version = &quot;2024.4&quot;
+default_github_action_version = &quot;2024.4&quot;
+default_kernel_version = &quot;2024.1&quot;
+default_generatedoc_version = &quot;2025.1&quot;
+</code></pre>
+<hr />
+<h2 id="configuration-management">Configuration Management</h2>
+<p>You can manage the main configuration file using the <code>bpm config</code> command:</p>
+<h3 id="setting-main-configuration-parameters">Setting Main Configuration Parameters</h3>
+<pre><code class="language-bash"># Set Oricutron path
+bpm config set main oricutron_path /usr/local/bin/oricutron
+
+# Disable autoboot replacement
+bpm config set main oricutron_replace_autoboot_run False
+
+# Set default ROM slot
+bpm config set main default_rom_oricutron_for_code 5
+
+# Set default orixsdk version
+bpm config set main default_orixsdk_version 2023.3.0
+
+# Set default kernel version
+bpm config set main default_kernel_version 2024.1
+</code></pre>
+<hr />
+<h2 id="file-location">File Location</h2>
+<p>The main configuration file is stored at:
+- <strong>Linux/macOS:</strong> <code>~/.bpm/bpm</code>
+- <strong>Windows:</strong> <code>%USERPROFILE%\.bpm\bpm</code></p>
+<p>If this file does not exist, BPM will create it with default values on first run.</p>
+<hr />
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="../bpm_command/">bpm_command.md</a> - Complete BPM commands reference</li>
+<li><a href="../bpm_tml/">bpm_tml.md</a> - Project configuration file reference</li>
+<li><a href="../installation/">Installation Guide</a></li>
+<li><a href="../getting_started/">Getting Started</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../bpm_tml/" class="btn btn-neutral float-left" title="1.5. project bpm.tml explanations"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../why/" class="btn btn-neutral float-right" title="2.1. BPM Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../bpm_tml/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../why/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

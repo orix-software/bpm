@@ -1,6 +1,15 @@
+[[bin]]
+name = "curl"
+path = "tests/curl.c"
+
+[[dynamic-lib]]
+name = "curl"
+targetfilename_curl = "curl.so"
+path_curl = "curl.so"
+
 [package]
-name = "date"
-version = "2024.4"
+name = "bpmorix"
+version = "2025.3"
 authors = [ "nobody@nobody.fr",]
 license = "MIT OR Apache-2.0"
 edition = "2018"
@@ -13,6 +22,22 @@ homepage = ""
 buildfolder = "build"
 packagetype = "tgz"
 codetype = "bin"
-oricutron_replace_autoboot_run = "/mnt/c/Users/plifp/OneDrive/oric/oricutron_wsl/oricutron/oricutron"
+templatecode = ""
+pathsrc = "src"
+oricutron_replace_autoboot_run = "True"
+asm_bin_tpl_version = "2024.4"
+asm_rom_tpl_version = "2024.4"
+orixsdk_version = "2023.3.0"
+default_github_action_version = "2024.4"
+default_generatedoc_version = "2025.1"
+orix_minimal_kernel_version = "2024.1"
+orix_run_pre_script = ""
+md2hlp = "yes"
+dynamic-lib-name = "curl"
+dynamic-lib-targetfilename = "curl.so"
+dynamic-lib-path = "tests/curl.c"
 
 [dependencies]
+
+[srcfolders]
+toto = "toto"

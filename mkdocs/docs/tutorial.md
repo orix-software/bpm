@@ -106,7 +106,6 @@ bpm config add project binary curl tests/curl.c "arg1 arg2"
 
 If this command returns an empty line :
 
-
 ```bash
 set | grep BPM
 BPM_PUBLISH_KEY=yourKey

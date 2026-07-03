@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.3.0"
+VERSION_BPM = "2026.3.1"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -133,7 +133,6 @@ def build_with_ca65(name: str, start_addr: int) -> int:
     #
     arg_ld65 = ['ld65', '-vm', '-mmymap', f'-C{cfg_file}', f'{bpm_tmp_folder}/{name}.o', "-o", f'build/lib/modules/{name}.ko', '--start-addr', f'{start_addr}',  f'{name}.lib' ] # 49152 == $C000
     arg_ld65 = arg_ld65 + arg_ld_libs_tab
-    print(arg_ld65)
     try:
         resultat = subprocess.run(arg_ld65, check=True, capture_output=False, text=True)
     except subprocess.CalledProcessError as e:
@@ -335,7 +334,7 @@ def add_dependency_to_toml(file_path, dependency_str):
             print(f"{dependency_name} = {dependency_version} not found")
 
     except FileNotFoundError:
-        print(f"'{file_path}' nnot found")
+        print(f"'{file_path}' not found")
 
     except toml.TomlDecodeError:
         print(f"Impossible to read '{file_path}'.")
@@ -644,6 +643,7 @@ def check_update_bpm(auto_update: bool):
     except FileNotFoundError:
         print(f"'{main_config_path}' not found")
 
+
 def verify_installed():
     home_directory = os.path.expanduser('~')
     directory_path = home_directory + "/" + user_folder
@@ -665,6 +665,46 @@ def verify_installed():
 
         with open(directory_path + "/bpm", 'w') as fichier:
             fichier.write(str_init)  # Crée un fichier vide
+    # Checking if submit is available in ~/bpm/.bpm
+    submit_url = "http://repo.orix.oric.org/dists/official/tgz/6502/submit.tgz"
+    submit_path = os.path.expanduser("~/.bpm/plugins/submit/bin/submit")
+    if not os.path.exists(submit_path):
+        print("Downloading submit tool ...")
+        plugins_dir = os.path.expanduser("~/.bpm/plugins/submit/")
+        os.makedirs(plugins_dir, exist_ok=True)
+        response = requests.get(submit_url)
+        if response.status_code == 200:
+            tar_data = BytesIO(response.content)
+            with tarfile.open(fileobj=tar_data, mode='r:gz') as tar:
+                tar.extractall(path=plugins_dir)
+
+    # Now read oricutron_path
+    data = read_local_config_file()
+    oricutron_path = ""
+    if "package" in data:
+        package_properties = data["package"]
+        if "oricutron_path" in package_properties:
+            oricutron_path = package_properties["oricutron_path"]
+    if oricutron_path == "":
+        data = read_main_config_file()
+
+        if "main" in data:
+            main_properties = data["main"]
+            if "oricutron_path" in main_properties:
+                oricutron_path = main_properties["oricutron_path"]
+
+    print("oricutron_path : " + oricutron_path)
+    if oricutron_path != "":
+        plugins_dir = os.path.expanduser("~/.bpm/plugins/")
+        basename_oricutron_path = os.path.dirname(oricutron_path)
+        submit_src = plugins_dir + "submit/bin/submit"
+        dest_dir = os.path.join(basename_oricutron_path, "sdcard/BIN/")
+        print(f"'Submit' copy to orictron {dest_dir}...")
+        if not os.path.exists(dest_dir + "submit"):
+            os.makedirs(dest_dir, exist_ok=True)
+            shutil.copy(submit_src, dest_dir)
+
+
 
 
 def addsrc(args):
@@ -1305,8 +1345,17 @@ def build(args):
                         bin_cl65 = ['cl65']
                         arg_cl65 = ['-ttelestrat', src_file, "-o", bpm_tmp_folder + '2048', '--start-addr',  '2048',  "--include-dir", "src/include", f"{name}.lib"]
                         arg_cl65_2304 = ['-ttelestrat', src_file, "-o", bpm_tmp_folder + '2304', '--start-addr',  '2304',  "--include-dir", "src/include", f"{name}.lib"]
-                        resultat = subprocess.run(bin_cl65 + arg_include_asm + arg_include + arg_cl65 + arg_ld_libs, check=True, capture_output=False, text=True)
-                        resultat = subprocess.run(bin_cl65 + arg_include_asm + arg_include + arg_cl65_2304 + arg_ld_libs, check=True, capture_output=False, text=True)
+
+
+                        args_build_include = []
+
+                        if arg_ld_libs != "":
+                            arg_build_libs = [arg_ld_libs]
+                        else:
+                            arg_build_libs = []
+
+                        resultat = subprocess.run(bin_cl65 + args_build_include + arg_cl65 + arg_build_libs, check=True, capture_output=False, text=True)
+                        resultat = subprocess.run(bin_cl65 + args_build_include + arg_cl65_2304 + arg_build_libs, check=True, capture_output=False, text=True)
                     except subprocess.CalledProcessError as e:
                         print(f"Command {e.cmd} returned with error code {e.returncode}. Output: {e.output} Error: {e.stderr}")
                     try:
@@ -2216,7 +2265,6 @@ def build_doc(toml_file):
         version =  data["package"]["version"]
         web_doc_command = data["package"]["web_doc_command"]
         if "mike_management" in package:
-            
             if data["package"]["mike_management"] == 'True':
                 mike_management = True
 
