@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../installation/">
+      
+      
+        <link rel="next" href="../tutorial/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -16,7 +20,7 @@
     
     
       
-        <title>BPM Commands Reference - bpm v2026.3 DOCUMENTATION</title>
+        <title>1.3. Commands - bpm v2026.3 DOCUMENTATION</title>
       
     
     
@@ -94,7 +98,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              BPM Commands Reference
+              1.3. Commands
             
           </span>
         </div>
@@ -187,18 +191,20 @@
       
   
   
+    
   
   
+  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
         
           
           <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
@@ -214,7 +220,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
             1. Manual
@@ -271,10 +277,32 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../:bpm_command.md" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    1.3. Commands
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -285,6 +313,413 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Table of Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      Commands
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      Command Details
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Command Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpm-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm new
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm build
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-doc-or-bpm-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm doc or bpm d
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generate-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generate docs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#md2hlp-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      md2hlp plugin
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generatedoc-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      generatedoc plugin
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-docs-target-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change docs target folder
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      Folder
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Folder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpm-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm run
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behavior-for-bpm-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      Behavior for 'bpm run'
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behavior-in-oricutron-sdcard-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      Behavior in oricutron sdcard/ folder
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#specify-extra-args" class="md-nav__link">
+    <span class="md-ellipsis">
+      Specify extra args
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-a-command-before-the-project-program-only-for-bin-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      Launch a command before the project program (only for bin program)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Launch a command before the project program (only for bin program)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpm-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-add-packageversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm add &lt;package&gt;@&lt;version&gt;
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-remove-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm remove &lt;package&gt;
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm install
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-search-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm search &lt;package&gt;
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-publish" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm publish
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-unpublish" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm unpublish
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm plugins
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bpm-plugins_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm plugins
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bpm-plugins-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm plugins install
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bpm-plugins-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm plugins update
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bpm-plugins-h" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm plugins -h
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#displays-installed-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      Displays installed plugins
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Displays installed plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpm-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm config
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bpm-config-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm config set
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bpm config set">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpm-config-add-project-binary-add-a-source-code-to-build-during-build-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm config add project binary : add a source code to build during build stage
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-a-pre-script-before-main-command-is-launched" class="md-nav__link">
+    <span class="md-ellipsis">
+      Add a 'pre' script before main command is launched
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add a &#39;pre&#39; script before main command is launched">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpm-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm package
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-addsrc-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm addsrc &lt;folder&gt;
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bpm-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      bpm update
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Environment Variables
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Return Codes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      See Also
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1270,7 +1705,6 @@ bpm update --force-update --replace-for-new-project
 <li><a href="../bpm_tml/">bpm_tml.md</a> - Project configuration file (<code>bpm.tml</code>) reference</li>
 <li><a href="../bpm_tml_main/">bpm_tml_main.md</a> - Main configuration file (<code>~/.bpm/bpm</code>) reference</li>
 <li><a href="../installation/">Installation Guide</a></li>
-<li><a href="getting_started.md">Getting Started</a></li>
 </ul>
 
 
