@@ -30,9 +30,9 @@ The main section contains all global configuration parameters for BPM.
 
 #### `oricutron_path`
 
-**Type:** string  
-**Default:** `"oricutron"`  
-**Description:** Path to the Oricutron emulator binary. This is the full path to the Oricutron executable on your system.  
+**Type:** string
+**Default:** `"oricutron"`
+**Description:** Path to the Oricutron emulator binary. This is the full path to the Oricutron executable on your system.
 **Example:**
 ```toml
 oricutron_path = "/opt/oricutron/oricutron"
@@ -44,9 +44,9 @@ oricutron_path = "/opt/oricutron/oricutron"
 
 #### `oricutron_replace_autoboot_run`
 
-**Type:** boolean  
-**Default:** `"True"`  
-**Description:** When set to `True`, BPM will replace Oricutron's autoboot configuration when running projects. Set to `False` to prevent this behavior.  
+**Type:** boolean
+**Default:** `"True"`
+**Description:** When set to `True`, BPM will replace Oricutron's autoboot configuration when running projects. Set to `False` to prevent this behavior.
 **Example:**
 ```toml
 oricutron_replace_autoboot_run = "True"
@@ -56,9 +56,9 @@ oricutron_replace_autoboot_run = "True"
 
 #### `default_rom_oricutron_for_code`
 
-**Type:** integer  
-**Default:** `4`  
-**Description:** Default ROM slot for code type projects. 
+**Type:** integer
+**Default:** `4`
+**Description:** Default ROM slot for code type projects.
 - Values 1-42: ROM slots (e.g., `rom04`)
 - Values 43+: RAM slots (e.g., `ram01` for 43, `ram10` for 52)
 
@@ -73,9 +73,9 @@ default_rom_oricutron_for_code = 4
 
 #### `bpm_version`
 
-**Type:** string  
-**Default:** Current BPM version  
-**Description:** The version of BPM installed. This is automatically updated by the system.  
+**Type:** string
+**Default:** Current BPM version
+**Description:** The version of BPM installed. This is automatically updated by the system.
 **Example:**
 ```toml
 bpm_version = "2026.3.0"
@@ -85,9 +85,9 @@ bpm_version = "2026.3.0"
 
 #### `last_check_update`
 
-**Type:** string  
-**Default:** `"0000-00-00"`  
-**Description:** Date of the last update check. Updated automatically when BPM checks for updates.  
+**Type:** string
+**Default:** `"0000-00-00"`
+**Description:** Date of the last update check. Updated automatically when BPM checks for updates.
 **Example:**
 ```toml
 last_check_update = "2026-07-01"
@@ -97,9 +97,9 @@ last_check_update = "2026-07-01"
 
 #### `default_orixsdk_version`
 
-**Type:** string  
-**Default:** `""`  
-**Description:** Default version of the orixsdk plugin to use for new projects. This is a mandatory plugin for Orix projects as it provides useful ca65 macros for Orix and relocatable binaries.  
+**Type:** string
+**Default:** `""`
+**Description:** Default version of the orixsdk plugin to use for new projects. This is a mandatory plugin for Orix projects as it provides useful ca65 macros for Orix and relocatable binaries.
 **Example:**
 ```toml
 default_orixsdk_version = "2023.3.0"
@@ -111,9 +111,9 @@ default_orixsdk_version = "2023.3.0"
 
 #### `default_asm_bin_tpl_version`
 
-**Type:** string  
-**Default:** `""`  
-**Description:** Default version of the asm_bin_tpl (Assembly Binary Template) plugin. This template provides a structure for creating binary executables for Orix.  
+**Type:** string
+**Default:** `""`
+**Description:** Default version of the asm_bin_tpl (Assembly Binary Template) plugin. This template provides a structure for creating binary executables for Orix.
 **Example:**
 ```toml
 default_asm_bin_tpl_version = "2024.4"
@@ -123,9 +123,9 @@ default_asm_bin_tpl_version = "2024.4"
 
 #### `default_asm_rom_tpl_version`
 
-**Type:** string  
-**Default:** `""`  
-**Description:** Default version of the asm_rom_tpl (Assembly ROM Template) plugin. This template provides a structure for creating ROM cartridges for Orix.  
+**Type:** string
+**Default:** `""`
+**Description:** Default version of the asm_rom_tpl (Assembly ROM Template) plugin. This template provides a structure for creating ROM cartridges for Orix.
 **Example:**
 ```toml
 default_asm_rom_tpl_version = "2024.4"
@@ -135,9 +135,9 @@ default_asm_rom_tpl_version = "2024.4"
 
 #### `default_github_action_version`
 
-**Type:** string  
-**Default:** `""`  
-**Description:** Default version of the github_action plugin, which provides templates for GitHub Actions workflows.  
+**Type:** string
+**Default:** `""`
+**Description:** Default version of the github_action plugin, which provides templates for GitHub Actions workflows.
 **Example:**
 ```toml
 default_github_action_version = "2024.4"
@@ -147,9 +147,9 @@ default_github_action_version = "2024.4"
 
 #### `default_kernel_version`
 
-**Type:** string  
-**Default:** `"2024.1"`  
-**Description:** Default kernel version to use. The kernel provides essential system calls and functionality for Orix applications.  
+**Type:** string
+**Default:** `"2024.1"`
+**Description:** Default kernel version to use. The kernel provides essential system calls and functionality for Orix applications.
 **Example:**
 ```toml
 default_kernel_version = "2024.1"
@@ -161,9 +161,9 @@ default_kernel_version = "2024.1"
 
 #### `default_generatedoc_version`
 
-**Type:** string  
-**Default:** `""`  
-**Description:** Default version of the generatedoc plugin, which is a tool to comment source code and generate markdown documentation.  
+**Type:** string
+**Default:** `""`
+**Description:** Default version of the generatedoc plugin, which is a tool to comment source code and generate markdown documentation.
 **Example:**
 ```toml
 default_generatedoc_version = "2025.1"
@@ -230,4 +230,3 @@ If this file does not exist, BPM will create it with default values on first run
 - [bpm_command.md](bpm_command.md) - Complete BPM commands reference
 - [bpm_tml.md](bpm_tml.md) - Project configuration file reference
 - [Installation Guide](installation.md)
-- [Getting Started](getting_started.md)

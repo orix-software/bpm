@@ -710,4 +710,4 @@ myproject/
 - [bpm_command.md](bpm_command.md) - Complete BPM commands reference
 - [bpm_tml_main.md](bpm_tml_main.md) - Main configuration file reference
 - [Installation Guide](installation.md)
-- [Getting Started](getting_started.md)
+

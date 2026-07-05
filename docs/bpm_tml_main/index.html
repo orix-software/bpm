@@ -212,7 +212,7 @@
   
   
   <span class="md-ellipsis">
-    1. Getting Started
+    1. Manual
     
   </span>
   
@@ -223,7 +223,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            1. Getting Started
+            1. Manual
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -280,12 +280,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../first_step/" class="md-nav__link">
+      <a href="../:bpm_command.md" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    1.3. First Steps with bpm
+    1.3. Commands
     
   </span>
   
@@ -626,235 +626,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    2. Mort details for bpm commands
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            2. Mort details for bpm commands
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_plugins/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.1 bpm plugins
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_config/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.2 bpm config
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_doc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.3 bpm doc
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_run/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.4 bpm run
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_package/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.5 bpm package
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_new/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.6 bpm new
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.7 bpm search
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../commands/bpm_addsrc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    2.8 bpm addsrc
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1173,26 +944,26 @@
 </table>
 <h3 id="parameter-details">Parameter Details</h3>
 <h4 id="oricutron_path"><code>oricutron_path</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>"oricutron"</code><br />
-<strong>Description:</strong> Path to the Oricutron emulator binary. This is the full path to the Oricutron executable on your system.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>"oricutron"</code>
+<strong>Description:</strong> Path to the Oricutron emulator binary. This is the full path to the Oricutron executable on your system.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">oricutron_path = &quot;/opt/oricutron/oricutron&quot;
 </code></pre>
 <p><strong>Note:</strong> This can be overridden per project in the project's <code>bpm.tml</code> file.</p>
 <hr />
 <h4 id="oricutron_replace_autoboot_run"><code>oricutron_replace_autoboot_run</code></h4>
-<p><strong>Type:</strong> boolean<br />
-<strong>Default:</strong> <code>"True"</code><br />
-<strong>Description:</strong> When set to <code>True</code>, BPM will replace Oricutron's autoboot configuration when running projects. Set to <code>False</code> to prevent this behavior.<br />
+<p><strong>Type:</strong> boolean
+<strong>Default:</strong> <code>"True"</code>
+<strong>Description:</strong> When set to <code>True</code>, BPM will replace Oricutron's autoboot configuration when running projects. Set to <code>False</code> to prevent this behavior.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">oricutron_replace_autoboot_run = &quot;True&quot;
 </code></pre>
 <hr />
 <h4 id="default_rom_oricutron_for_code"><code>default_rom_oricutron_for_code</code></h4>
-<p><strong>Type:</strong> integer<br />
-<strong>Default:</strong> <code>4</code><br />
-<strong>Description:</strong> Default ROM slot for code type projects. 
+<p><strong>Type:</strong> integer
+<strong>Default:</strong> <code>4</code>
+<strong>Description:</strong> Default ROM slot for code type projects.
 - Values 1-42: ROM slots (e.g., <code>rom04</code>)
 - Values 43+: RAM slots (e.g., <code>ram01</code> for 43, <code>ram10</code> for 52)</p>
 <p><strong>Example:</strong></p>
@@ -1201,67 +972,67 @@
 <p><strong>Note:</strong> This can be overridden per project in the project's <code>bpm.tml</code> file.</p>
 <hr />
 <h4 id="bpm_version"><code>bpm_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> Current BPM version<br />
-<strong>Description:</strong> The version of BPM installed. This is automatically updated by the system.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> Current BPM version
+<strong>Description:</strong> The version of BPM installed. This is automatically updated by the system.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">bpm_version = &quot;2026.3.0&quot;
 </code></pre>
 <hr />
 <h4 id="last_check_update"><code>last_check_update</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>"0000-00-00"</code><br />
-<strong>Description:</strong> Date of the last update check. Updated automatically when BPM checks for updates.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>"0000-00-00"</code>
+<strong>Description:</strong> Date of the last update check. Updated automatically when BPM checks for updates.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">last_check_update = &quot;2026-07-01&quot;
 </code></pre>
 <hr />
 <h4 id="default_orixsdk_version"><code>default_orixsdk_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>""</code><br />
-<strong>Description:</strong> Default version of the orixsdk plugin to use for new projects. This is a mandatory plugin for Orix projects as it provides useful ca65 macros for Orix and relocatable binaries.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>""</code>
+<strong>Description:</strong> Default version of the orixsdk plugin to use for new projects. This is a mandatory plugin for Orix projects as it provides useful ca65 macros for Orix and relocatable binaries.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">default_orixsdk_version = &quot;2023.3.0&quot;
 </code></pre>
 <p><strong>Note:</strong> This can be overridden per project in the project's <code>bpm.tml</code> file using the <code>orixsdk_version</code> parameter.</p>
 <hr />
 <h4 id="default_asm_bin_tpl_version"><code>default_asm_bin_tpl_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>""</code><br />
-<strong>Description:</strong> Default version of the asm_bin_tpl (Assembly Binary Template) plugin. This template provides a structure for creating binary executables for Orix.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>""</code>
+<strong>Description:</strong> Default version of the asm_bin_tpl (Assembly Binary Template) plugin. This template provides a structure for creating binary executables for Orix.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">default_asm_bin_tpl_version = &quot;2024.4&quot;
 </code></pre>
 <hr />
 <h4 id="default_asm_rom_tpl_version"><code>default_asm_rom_tpl_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>""</code><br />
-<strong>Description:</strong> Default version of the asm_rom_tpl (Assembly ROM Template) plugin. This template provides a structure for creating ROM cartridges for Orix.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>""</code>
+<strong>Description:</strong> Default version of the asm_rom_tpl (Assembly ROM Template) plugin. This template provides a structure for creating ROM cartridges for Orix.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">default_asm_rom_tpl_version = &quot;2024.4&quot;
 </code></pre>
 <hr />
 <h4 id="default_github_action_version"><code>default_github_action_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>""</code><br />
-<strong>Description:</strong> Default version of the github_action plugin, which provides templates for GitHub Actions workflows.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>""</code>
+<strong>Description:</strong> Default version of the github_action plugin, which provides templates for GitHub Actions workflows.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">default_github_action_version = &quot;2024.4&quot;
 </code></pre>
 <hr />
 <h4 id="default_kernel_version"><code>default_kernel_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>"2024.1"</code><br />
-<strong>Description:</strong> Default kernel version to use. The kernel provides essential system calls and functionality for Orix applications.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>"2024.1"</code>
+<strong>Description:</strong> Default kernel version to use. The kernel provides essential system calls and functionality for Orix applications.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">default_kernel_version = &quot;2024.1&quot;
 </code></pre>
 <p><strong>Note:</strong> Individual projects can specify a minimum required kernel version using <code>orix_minimal_kernel_version</code> in their <code>bpm.tml</code> file.</p>
 <hr />
 <h4 id="default_generatedoc_version"><code>default_generatedoc_version</code></h4>
-<p><strong>Type:</strong> string<br />
-<strong>Default:</strong> <code>""</code><br />
-<strong>Description:</strong> Default version of the generatedoc plugin, which is a tool to comment source code and generate markdown documentation.<br />
+<p><strong>Type:</strong> string
+<strong>Default:</strong> <code>""</code>
+<strong>Description:</strong> Default version of the generatedoc plugin, which is a tool to comment source code and generate markdown documentation.
 <strong>Example:</strong></p>
 <pre><code class="language-toml">default_generatedoc_version = &quot;2025.1&quot;
 </code></pre>
@@ -1311,7 +1082,7 @@ bpm config set main default_kernel_version 2024.1
 <li><a href="../bpm_command/">bpm_command.md</a> - Complete BPM commands reference</li>
 <li><a href="../bpm_tml/">bpm_tml.md</a> - Project configuration file reference</li>
 <li><a href="../installation/">Installation Guide</a></li>
-<li><a href="../getting_started/">Getting Started</a></li>
+<li><a href="getting_started.md">Getting Started</a></li>
 </ul>
 
 
