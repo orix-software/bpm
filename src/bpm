@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.3.1"
+VERSION_BPM = "2026.3.2"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -293,8 +293,10 @@ def read_local_config_file() -> dict:
 
     except FileNotFoundError:
         print(f"'{toml_file}' not found")
+        return None
     except toml.TomlDecodeError:
         print(f"Impossible to read d'{toml_file}'.")
+        return None
 
 
 def add_dependency_to_toml(file_path, dependency_str):
@@ -680,29 +682,30 @@ def verify_installed():
 
     # Now read oricutron_path
     data = read_local_config_file()
-    oricutron_path = ""
-    if "package" in data:
-        package_properties = data["package"]
-        if "oricutron_path" in package_properties:
-            oricutron_path = package_properties["oricutron_path"]
-    if oricutron_path == "":
-        data = read_main_config_file()
+    if data != None:
+        oricutron_path = ""
+        if "package" in data:
+            package_properties = data["package"]
+            if "oricutron_path" in package_properties:
+                oricutron_path = package_properties["oricutron_path"]
+        if oricutron_path == "":
+            data = read_main_config_file()
 
-        if "main" in data:
-            main_properties = data["main"]
-            if "oricutron_path" in main_properties:
-                oricutron_path = main_properties["oricutron_path"]
+            if "main" in data:
+                main_properties = data["main"]
+                if "oricutron_path" in main_properties:
+                    oricutron_path = main_properties["oricutron_path"]
 
-    print("oricutron_path : " + oricutron_path)
-    if oricutron_path != "":
-        plugins_dir = os.path.expanduser("~/.bpm/plugins/")
-        basename_oricutron_path = os.path.dirname(oricutron_path)
-        submit_src = plugins_dir + "submit/bin/submit"
-        dest_dir = os.path.join(basename_oricutron_path, "sdcard/BIN/")
-        print(f"'Submit' copy to orictron {dest_dir}...")
-        if not os.path.exists(dest_dir + "submit"):
-            os.makedirs(dest_dir, exist_ok=True)
-            shutil.copy(submit_src, dest_dir)
+        print("oricutron_path : " + oricutron_path)
+        if oricutron_path != "":
+            plugins_dir = os.path.expanduser("~/.bpm/plugins/")
+            basename_oricutron_path = os.path.dirname(oricutron_path)
+            submit_src = plugins_dir + "submit/bin/submit"
+            dest_dir = os.path.join(basename_oricutron_path, "sdcard/BIN/")
+            print(f"'Submit' copy to orictron {dest_dir}...")
+            if not os.path.exists(dest_dir + "submit"):
+                os.makedirs(dest_dir, exist_ok=True)
+                shutil.copy(submit_src, dest_dir)
 
 
 
