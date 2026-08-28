@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.3.2"
+VERSION_BPM = "2026.3.3"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -273,10 +273,11 @@ def decompress_and_extract(filename, dependency_name):
     except Exception as e:
         print(f"Decrunching error : {e}")
 
-def read_local_config_file() -> dict:
+def read_local_config_file(display_error: bool = True) -> dict:
 
     if not os.path.exists(toml_file):
-        print("This project is not initialized (Missing bpm.tml)")
+        if display_error:
+            print("This project is not initialized (Missing bpm.tml)")
         return None
 
     try:
@@ -596,6 +597,8 @@ def check_update_bpm(auto_update: bool):
     if today_format == main_properties["last_check_update"] and auto_update == False:
         return 0
 
+
+
     print("Checking if an update is available (Last check : " + main_config_data["main"]["last_check_update"] + ") ...\n")
     get_version_bpm = "https://raw.githubusercontent.com/orix-software/bpm/refs/heads/main/VERSION"
     try:
@@ -681,7 +684,8 @@ def verify_installed():
                 tar.extractall(path=plugins_dir)
 
     # Now read oricutron_path
-    data = read_local_config_file()
+    data = read_local_config_file(False)
+
     if data != None:
         oricutron_path = ""
         if "package" in data:
@@ -706,6 +710,7 @@ def verify_installed():
             if not os.path.exists(dest_dir + "submit"):
                 os.makedirs(dest_dir, exist_ok=True)
                 shutil.copy(submit_src, dest_dir)
+
 
 
 
@@ -2760,9 +2765,9 @@ def dynamic_lib(args):
         else:
             print("'dependencies' section not found in bpm.tml")
 
-def verify_tml() -> dict:
+def verify_tml(display_error: bool = True) -> dict:
 
-    conf = read_local_config_file()
+    conf = read_local_config_file(display_error)
     if conf is None:
         return None
     if not "documentation" in conf["package"]:
@@ -2809,7 +2814,7 @@ def main():
         usage()
         sys.exit(1)
 
-    conf = verify_tml()
+    conf = verify_tml(False)
     if conf is not None:
         if "enable_publish" in conf["package"]:
             enable_publish = conf["package"]["enable_publish"]
@@ -2841,9 +2846,13 @@ def main():
         sys.argv.remove("--disable-check-update")
         action = sys.argv[1]
     else:
+
         check_update_bpm(False)
         action = sys.argv[1]
+
         plugins_detect("not_display")
+
+
 
     if action == 'run':
         if enable_build == 'False':
@@ -2912,7 +2921,9 @@ def main():
         search_lib(to_find)
 
     elif action == 'update':
+
         update_package(sys.argv)
+
 
     elif action == 'package':
         if not os.path.exists(toml_file):
