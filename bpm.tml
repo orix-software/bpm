@@ -36,6 +36,12 @@ md2hlp = "yes"
 dynamic-lib-name = "curl"
 dynamic-lib-targetfilename = "curl.so"
 dynamic-lib-path = "tests/curl.c"
+mike_management = "False"
+enable_publish = "True"
+enable_build = "True"
+lib = "True"
+rom_compatible = "False"
+web_doc_command = "mkdocs build"
 
 [dependencies]
 
