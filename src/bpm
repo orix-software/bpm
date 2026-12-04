@@ -76,7 +76,23 @@ plugins_main_property_name = {
 toml_file = "bpm.tml"
 user_folder = '.bpm/'
 
-def check_binary(binary_name):
+def check_binary(binary_name: str) -> int:
+    """
+    Checks if a binary is available in the system PATH.
+
+    Uses 'where' on Windows or 'which' on Unix-like systems to verify
+    that the specified binary is accessible from the command line.
+
+    Args:
+        binary_name: Name of the binary to check.
+
+    Returns:
+        int: Returns 0 if the binary is found in PATH, 1 otherwise (not found or error).
+
+    Example:
+        >>> check_binary('python3')
+        # Returns 0 if python3 is available, 1 otherwise
+    """
     try:
         if platform.system() == "Windows":
             result = subprocess.run(["where", binary_name], capture_output=True, text=True)
@@ -95,7 +111,24 @@ def check_binary(binary_name):
     return 0
 
 def build_with_ca65(name: str, start_addr: int) -> int:
+    """
+    Builds a project using the ca65 assembler and ld65 linker.
 
+    Assembles the source file (name.s) using ca65 with Telestrat target,
+    then links it using ld65 with the appropriate libraries and dependencies.
+    The start address is used for the linking process.
+
+    Args:
+        name: Base name of the file to assemble (without extension).
+        start_addr: Starting memory address for the linked output.
+
+    Returns:
+        int: Returns 0 on successful build, 1 on failure.
+
+    Example:
+        >>> build_with_ca65('myprogram', 0xC000)
+        # Assembles myprogram.s and links it starting at address 0xC000
+    """
     print("Assembling ...")
     bpm_tmp_folder = "bpmtmp/"
     try:
@@ -141,7 +174,21 @@ def build_with_ca65(name: str, start_addr: int) -> int:
     return 0
 
 def get_dependency_lib() -> str:
-    """Retourne une chaîne de caractères contenant les bibliothèques de dépendance à inclure lors de la liaison."""
+    """
+    Returns a string containing the dependency libraries to include during linking.
+
+    Reads the project configuration file and constructs a space-separated string
+    of library paths for all dependencies. Each library path follows the pattern:
+    orixlibs/{dependency_name}/usr/share/{name}/{version}/{name}.lib
+
+    Returns:
+        str: A space-separated string of library paths for all dependencies.
+             Returns an empty string if there are no dependencies.
+
+    Example:
+        >>> libs = get_dependency_lib()
+        # Returns "orixlibs/dep1/usr/share/dep1/1.0/dep1.lib orixlibs/dep2/usr/share/dep2/2.0/dep2.lib "
+    """
 
     data = read_local_config_file()
     arg_ld_libs_str = ""
@@ -156,7 +203,49 @@ def get_dependency_lib() -> str:
     return arg_ld_libs_str
 
 
-def build_without_cl65_c_files(arg_include_c, arg_include_asm, arg_ld_libs, file_to_compile_c, bpm_tmp_folder, name, force_build: bool, binname_to_build: str) -> int:
+def build_without_cl65_c_files(
+    arg_include_c: str,
+    arg_include_asm: str,
+    arg_ld_libs: str,
+    file_to_compile_c: str,
+    bpm_tmp_folder: str,
+    name: str,
+    force_build: bool,
+    binname_to_build: str
+) -> int:
+    """
+    Builds C files without using cl65, using cc65 and ca65 directly.
+
+    Compiles C source files with cc65 at two different memory addresses (2048 and 2304),
+    then assembles the generated .s files with ca65, and links them with ld65.
+    This allows building projects that require specific memory layouts.
+
+    Args:
+        arg_include_c: Space-separated string of C include directory paths.
+        arg_include_asm: Space-separated string of assembly include directory paths.
+        arg_ld_libs: Space-separated string of library paths for linking.
+        file_to_compile_c: Path to the C source file to compile.
+        bpm_tmp_folder: Path to the temporary build directory.
+        name: Base name for the output files.
+        force_build: If True, forces recompilation even if output exists.
+        binname_to_build: Name of the binary being built.
+
+    Returns:
+        int: Returns 0 on successful build. May return None or exit on failure.
+
+    Example:
+        >>> build_without_cl65_c_files(
+        ...     "include/c",
+        ...     "include/asm",
+        ...     "lib1.lib +lib2.lib",
+        ...     "src/main.c",
+        ...     "bpmtmp/",
+        ...     "myapp",
+        ...     False,
+        ...     "myapp"
+        ... )
+        # Compiles main.c for Telestrat target at two memory addresses
+    """
 
     if force_build == False:
         generate = False
@@ -250,14 +339,48 @@ def build_without_cl65_c_files(arg_include_c, arg_include_asm, arg_ld_libs, file
         ld65_command_line_list_lib = arg_ld65 + arg_ld_libs_tab
     resultat = subprocess.run(ld65_command_line_list_lib, check=True, capture_output=False, text=True)
 
-def convert_binary_name_to_seven_chars(name) -> str:
+def convert_binary_name_to_seven_chars(name: str) -> str:
+    """
+    Converts a binary name to a maximum of 8 characters for Orix compatibility.
+
+    Orix has a limitation where binary names cannot exceed 8 characters.
+    If the input name is longer than 8 characters, it is truncated and a warning is displayed.
+
+    Args:
+        name: The binary name to convert/truncate.
+
+    Returns:
+        str: The first 8 characters of the input name.
+
+    Example:
+        >>> convert_binary_name_to_seven_chars('my_long_binary_name')
+        Warn : name is greater than 8 chars. binary name is truncated for Orix. Binary name will be : my_long_
+        'my_long_'
+    """
     if len(name) > 8:
         print(f"Warn : name is greater than 8 chars. binary name is truncated for Orix. Binary name will be : {name[:8]}")
     return name[:8]
 
 
-def decompress_and_extract(filename, dependency_name):
-    """Décompresse un fichier .gz et extrait une archive .tar"""
+def decompress_and_extract(filename: str, dependency_name: str) -> None:
+    """
+    Decompresses a .gz file and extracts a .tar archive.
+
+    Decompresses the specified .gz file and extracts the resulting .tar archive
+    into the orixlibs/dependency_name directory. Creates the directory if it doesn't exist.
+    Cleans up by removing both the .gz and .tar files after extraction.
+
+    Args:
+        filename: Path to the .gz file to decompress and extract.
+        dependency_name: Name of the dependency (used as subdirectory name under orixlibs/).
+
+    Returns:
+        None
+
+    Example:
+        >>> decompress_and_extract('orixlibs/curl.tgz', 'curl')
+        # Decompresses curl.tgz and extracts to orixlibs/curl/
+    """
     try:
         # Décompression du fichier .gz
         with gzip.open(filename, 'rb') as f_in:
@@ -273,7 +396,27 @@ def decompress_and_extract(filename, dependency_name):
     except Exception as e:
         print(f"Decrunching error : {e}")
 
-def read_local_config_file(display_error: bool = True) -> dict:
+def read_local_config_file(display_error: bool = True) -> dict | None:
+    """
+    Reads and parses the project configuration file (bpm.tml).
+
+    Loads the project-specific configuration file and returns its contents as a dictionary.
+    If the 'srcfolders' section doesn't exist, it is added with an empty dictionary.
+    Returns None if the file doesn't exist or cannot be read.
+
+    Args:
+        display_error: If True, displays error message when file is not found.
+
+    Returns:
+        dict | None: A dictionary containing the configuration data if the file exists and is valid,
+                     None if the file is not found or cannot be read.
+
+    Example:
+        >>> config = read_local_config_file()
+        # Returns the project configuration as a dictionary
+        >>> config = read_local_config_file(False)
+        # Same but suppresses error message if file not found
+    """
 
     if not os.path.exists(toml_file):
         if display_error:
@@ -300,8 +443,25 @@ def read_local_config_file(display_error: bool = True) -> dict:
         return None
 
 
-def add_dependency_to_toml(file_path, dependency_str):
-    """Ajoute une nouvelle dépendance dans la section 'dependency' du fichier TOML"""
+def add_dependency_to_toml(file_path: str, dependency_str: str) -> None:
+    """
+    Adds a new dependency to the project configuration file.
+
+    Parses the dependency string (format: "name@version"), downloads the dependency
+    from the Orix repository, and adds it to the 'dependencies' section in the
+    specified TOML file. Creates the 'dependencies' section if it doesn't exist.
+
+    Args:
+        file_path: Path to the TOML file to modify.
+        dependency_str: Dependency string in format "name@version".
+
+    Returns:
+        None
+
+    Example:
+        >>> add_dependency_to_toml('bpm.tml', 'curl@2024.1')
+        # Adds curl dependency version 2024.1 to bpm.tml and downloads it
+    """
     if dependency_str == "-h":
         print("bpm add package@version")
     try:
@@ -343,8 +503,26 @@ def add_dependency_to_toml(file_path, dependency_str):
         print(f"Impossible to read '{file_path}'.")
 
 
-def download_file(url, local_filename, dependency_name):
-    """Télécharge un fichier depuis une URL"""
+def download_file(url: str, local_filename: str, dependency_name: str) -> int:
+    """
+    Downloads a file from a URL and extracts it.
+
+    Downloads the file from the specified URL, saves it to the local filesystem,
+    and decompresses/extracts it using decompress_and_extract(). Creates the orixlibs
+    directory if it doesn't exist.
+
+    Args:
+        url: URL of the file to download.
+        local_filename: Path where the downloaded file will be saved.
+        dependency_name: Name of the dependency (used for extraction).
+
+    Returns:
+        int: Returns 0 on successful download and extraction, 1 on network error.
+
+    Example:
+        >>> download_file('http://repo.orix.oric.org/dists/v1.0/tgz/curl.tgz', 'orixlibs/curl.tgz', 'curl')
+        # Downloads and extracts curl library
+    """
     os.makedirs('orixlibs', exist_ok=True)
     try:
         response = requests.get(url)
@@ -360,7 +538,23 @@ def download_file(url, local_filename, dependency_name):
         return 1
 
 
-def install_dependency_from_toml(args):
+def install_dependency_from_toml(args: list[str]) -> int | None:
+    """
+    Installs all dependencies listed in the project configuration file.
+
+    Reads the bpm.tml file and downloads each dependency from the Orix repository
+    to the orixlibs/ directory. Displays the installation status for each dependency.
+
+    Args:
+        args: Command line arguments, where args[2] can be '-h' for help.
+
+    Returns:
+        int | None: Returns 0 if displaying help or no dependencies, None otherwise.
+
+    Example:
+        >>> install_dependency_from_toml(['bpm', 'install'])
+        # Installs all dependencies listed in bpm.tml
+    """
 
     if len(args) == 3:
         if args[2] == "-h":
@@ -391,7 +585,20 @@ def install_dependency_from_toml(args):
     except FileNotFoundError:
         print(f"'{toml_file}' not found")
 
-def read_dependencies_from_toml():
+def read_dependencies_from_toml() -> None:
+    """
+    Reads and displays the dependencies from the project configuration file.
+
+    Loads the bpm.tml file and prints all dependencies listed in the 'dependencies'
+    section. Displays a message if no dependencies exist or if the section is missing.
+
+    Returns:
+        None
+
+    Example:
+        >>> read_dependencies_from_toml()
+        # Displays all dependencies from bpm.tml
+    """
     try:
         # Lire le fichier TOML
         data = read_local_config_file()
@@ -415,8 +622,23 @@ def read_dependencies_from_toml():
 def trim_after_second_dot(version):
     return '.'.join(version.split('.')[:2])
 
-def remove_dependency_from_toml(dependency_name):
-    """Supprime une dépendance de la section 'dependency' du fichier TOML"""
+def remove_dependency_from_toml(dependency_name: str) -> None:
+    """
+    Removes a dependency from the project configuration file.
+
+    Deletes the specified dependency from the 'dependencies' section in bpm.tml
+    and removes the corresponding directory from the orixlibs/ folder.
+
+    Args:
+        dependency_name: Name of the dependency to remove.
+
+    Returns:
+        None
+
+    Example:
+        >>> remove_dependency_from_toml('curl')
+        # Removes 'curl' from dependencies in bpm.tml and deletes orixlibs/curl
+    """
     try:
         data = read_local_config_file()
     except FileNotFoundError:
@@ -437,7 +659,26 @@ def remove_dependency_from_toml(dependency_name):
         print(f"'{dependency_name}' dependency does not exist in bpm.tml")
 
 
-def init_toml(args):
+def init_toml(args: list[str]) -> int | None:
+    """
+    Initializes a new BPM project with configuration file and basic structure.
+
+    Creates the bpm.tml configuration file with default values based on user input,
+    including project name, version, type (binary, library, ROM, or bank kernel module),
+    and template selection. Also creates necessary directories (src, docs) and
+    initial source files based on the project type.
+
+    Args:
+        args: Command line arguments, where args[2] can be '-h' for help.
+
+    Returns:
+        int | None: Returns 0 if project already initialized, 1 if required plugins missing,
+                    None otherwise.
+
+    Example:
+        >>> init_toml(['bpm', 'init'])
+        # Initializes a new BPM project with interactive prompts
+    """
     if len(args) == 3:
         if args[2] == '-h':
             print("Init project\n")
@@ -552,12 +793,12 @@ def init_toml(args):
     #         content = f"{last_directory}_mapping_dynlib:\n.asciiz \"dynlib_{last_directory}]\"\n; Include version\n.asciiz \"{version}\"\n.byt 0 ; Module version\n.byt 0 ; ROM RAM ?\n.addr {last_directory}_startup_dynlib ; {last_directory}_startup_dynlib Init will be always 0\n.proc {last_directory}_startup_dynlib\nrts\n.endproc"
     #         with open("src/dynamic_lib/" + last_directory + ".s", 'w') as file:
     #             file.write(content)
-
+    myversion = str(current_year) + "." + str(current_trimester)
     if not os.path.exists("VERSION"):
         print("Init VERSION file")
-        content = str(current_year) + "." + str(current_trimester)
+
         with open("VERSION", 'w') as file:
-            file.write(content)
+            file.write(myversion)
 
     if code_template == "asm_rom_tpl" and codetype == 'rom':
         if default_asm_rom_tpl_version == "":
@@ -577,9 +818,52 @@ def init_toml(args):
             home_directory = os.path.expanduser(f'~/.bpm/plugins/github_action/{default_github_action_version}/')
             shutil.copy(home_directory + "main.yml", ".github/workflows/main.yml")
 
-    print(f"initialized")
+    if plugins_installed['generatedoc'] == True:
+        os.makedirs("mkdocs/docs/", exist_ok=True)
+        os.makedirs("docs/api", exist_ok=True)
+        os.makedirs("docs/code", exist_ok=True)
+        if not os.path.exists("mkdocs/mkdocs.yml"):
+            home_directory = os.path.expanduser(f'~/.bpm/plugins/generatedoc/{default_generatedoc_version}/')
+            if os.path.exists(home_directory + "mkdocs.yml"):
+                shutil.copy(home_directory + "mkdocs.yml", "mkdocs/mkdocs.yml")
+                with open(home_directory + "mkdocs.yml", 'r') as fichier:
+                    src_code = fichier.read()
+                src_code = src_code.replace("{VERSION}", myversion)
+                src_code = src_code.replace("{NAME}", last_directory)
+                with open("mkdocs/mkdocs.yml", 'w') as fichier:
+                    fichier.write(src_code)
+                init_text = "## " + last_directory + "\n\n"
+                init_text = init_text + "This is the documentation for the project " + last_directory + " version " + myversion + ".\n\n"
+                init_text = init_text + "This documentation is generated with the plugin 'generatedoc' for bpm.\n\n"
+                shutil.copy(home_directory + "index.md", "mkdocs/index.md")
 
-def check_update_bpm(auto_update: bool):
+                with open("docs/index.md", 'w') as fichier:
+                    fichier.write(init_text)
+
+    print("Initialized")
+
+def check_update_bpm(auto_update: bool) -> int:
+    """
+    Checks for and optionally updates BPM to the latest version.
+
+    Compares the local BPM version with the version available on GitHub.
+    If a newer version is found and auto_update is True, automatically downloads
+    and installs the update. Otherwise, prompts the user to confirm the update.
+    Updates the main configuration file with the new version and last check date.
+
+    Args:
+        auto_update: If True, automatically updates BPM without prompting.
+                     If False, asks for user confirmation before updating.
+
+    Returns:
+        int: Returns 0 if no update needed or update completed, 1 on error.
+
+    Example:
+        >>> check_update_bpm(False)
+        # Checks for update and prompts user if newer version is available
+        >>> check_update_bpm(True)
+        # Automatically updates to the latest version if available
+    """
     # Function which test if bpm can be updated
     answer = ""
     today = datetime.today()
@@ -596,8 +880,6 @@ def check_update_bpm(auto_update: bool):
 
     if today_format == main_properties["last_check_update"] and auto_update == False:
         return 0
-
-
 
     print("Checking if an update is available (Last check : " + main_config_data["main"]["last_check_update"] + ") ...\n")
     get_version_bpm = "https://raw.githubusercontent.com/orix-software/bpm/refs/heads/main/VERSION"
@@ -649,7 +931,21 @@ def check_update_bpm(auto_update: bool):
         print(f"'{main_config_path}' not found")
 
 
-def verify_installed():
+def verify_installed() -> None:
+    """
+    Verifies and initializes the BPM installation.
+
+    Ensures that the BPM directory structure exists ( ~/.bpm ), creates the main
+    configuration file with default values if it doesn't exist, downloads the
+    submit tool if needed, and sets up the submit binary in the Oricutron directory.
+
+    Returns:
+        None
+
+    Example:
+        >>> verify_installed()
+        # Initializes BPM directory and configuration files
+    """
     home_directory = os.path.expanduser('~')
     directory_path = home_directory + "/" + user_folder
     if not os.path.exists(directory_path):
@@ -700,22 +996,33 @@ def verify_installed():
                 if "oricutron_path" in main_properties:
                     oricutron_path = main_properties["oricutron_path"]
 
-        print("oricutron_path : " + oricutron_path)
         if oricutron_path != "":
             plugins_dir = os.path.expanduser("~/.bpm/plugins/")
             basename_oricutron_path = os.path.dirname(oricutron_path)
             submit_src = plugins_dir + "submit/bin/submit"
             dest_dir = os.path.join(basename_oricutron_path, "sdcard/BIN/")
-            print(f"'Submit' copy to orictron {dest_dir}...")
             if not os.path.exists(dest_dir + "submit"):
                 os.makedirs(dest_dir, exist_ok=True)
                 shutil.copy(submit_src, dest_dir)
 
 
+def addsrc(args: list[str]) -> None:
+    """
+    Adds a source folder to the project configuration.
 
+    Adds the specified folder to the 'srcfolders' section in bpm.tml, which tells
+    the build system to include and compile files from this additional source directory.
 
+    Args:
+        args: Command line arguments, where args[2] is the folder path to add.
 
-def addsrc(args):
+    Returns:
+        None
+
+    Example:
+        >>> addsrc(['bpm', 'addsrc', 'src/lib'])
+        # Adds 'src/lib' to the srcfolders section in bpm.tml
+    """
     if len(args) == 3:
         if args[2] == '-h':
             print("Add a source folder\n")
@@ -733,9 +1040,26 @@ def addsrc(args):
                 toml.dump(data, file)
 
 
-def search_lib(search_word: str):
+def search_lib(search_word: str) -> int:
+    """
+    Searches for libraries in the Orix official repository.
 
-    """Télécharge un fichier depuis une URL"""
+    Downloads the package list from the official Orix repository and searches
+    for libraries matching the search word. If search_word is empty, displays
+    all available libraries. Otherwise, displays only matching results.
+
+    Args:
+        search_word: String to search for in library names. If empty, shows all libraries.
+
+    Returns:
+        int: Returns 0 on success, 1 on network error.
+
+    Example:
+        >>> search_lib('curl')
+        # Searches for libraries containing 'curl' in their name
+        >>> search_lib('')
+        # Displays all available libraries
+    """
 
     try:
         response = requests.get("http://repo.orix.oric.org/dists/official/tgz/6502/listtgz.txt")
@@ -777,7 +1101,28 @@ def search_lib(search_word: str):
     except requests.exceptions.RequestException as e:
         return 1
 
-def build_package(source_dir, output_filename, name, version):
+def build_package(source_dir: str, output_filename: str, name: str, version: str) -> int | None:
+    """
+    Builds a complete Orix package (.tgz and .opk) from the project files.
+
+    Creates the package structure with all necessary files (binaries, libraries,
+    includes, documentation, etc.) and generates both a compressed tar.gz archive
+    and an .opk package using zx02 compression. The package can be published to
+    the Orix repository.
+
+    Args:
+        source_dir: Source directory containing files to package.
+        output_filename: Name of the output package file (without extension).
+        name: Name of the package/project.
+        version: Version of the package.
+
+    Returns:
+        int | None: Returns 1 on error (missing bpm.tml or zx02 binary), None on success.
+
+    Example:
+        >>> build_package('build', 'myapp-1.0', 'myapp', '1.0')
+        # Builds myapp-1.0.tgz and myapp-1.0.opk packages
+    """
     if not os.path.exists(toml_file):
         print("This project is not initialized (Missing bpm.tml)")
         return 1
@@ -887,12 +1232,43 @@ def build_package(source_dir, output_filename, name, version):
         print("error: zx02 tool not found. Please install it to build .opk packages: https://github.com/dmsc/zx02")
 
 
-def lister_fichiers_s(repertoire):
+def lister_fichiers_s(repertoire: str) -> list[str]:
+    """
+    Lists all .s (assembly) files in a directory.
+
+    Scans the specified directory and returns a list of all files with the .s extension.
+
+    Args:
+        repertoire: Path to the directory to scan for .s files.
+
+    Returns:
+        list[str]: List of filenames (without path) that have the .s extension.
+
+    Example:
+        >>> lister_fichiers_s('src')
+        ['main.s', 'utils.s']
+    """
     fichiers_s = [fichier for fichier in os.listdir(repertoire) if fichier.endswith('.s')]
     return fichiers_s
 
 
-def convert_str_to_array(arg_include_asm: str) -> list:
+def convert_str_to_array(arg_include_asm: str) -> list[str]:
+    """
+    Converts a space-separated string of include paths into ca65 include arguments.
+
+    Takes a string containing space-separated directory paths and converts it into
+    a list of strings formatted for ca65's -I option (e.g., ["-Idir1", "-Idir2"]).
+
+    Args:
+        arg_include_asm: Space-separated string of directory paths.
+
+    Returns:
+        list[str]: List of strings with each path prefixed with '-I'.
+
+    Example:
+        >>> convert_str_to_array("src/asm src/include")
+        ['-Isrc/asm', '-Isrc/include']
+    """
 
     arg_include_asm_tab = arg_include_asm.strip().split(' ')
     arg_include_asm_for_ca65 = []
@@ -901,7 +1277,27 @@ def convert_str_to_array(arg_include_asm: str) -> list:
 
     return arg_include_asm_for_ca65
 
-def compile(name: str, arg_include: str, folder: str):
+def compile(name: str, arg_include: str, folder: str) -> None:
+    """
+    Compiles source files in a specified folder and adds them to a library.
+
+    Processes all .s, .c, and .asm files in the given folder. For each file,
+    checks if it needs to be rebuilt (source newer than object), then compiles
+    with ca65 and adds the resulting object file to the library using ar65.
+    Excludes files matching the main project name.
+
+    Args:
+        name: Base name for the library file (without extension).
+        arg_include: Space-separated string of include directory paths.
+        folder: Path to the folder containing source files to compile.
+
+    Returns:
+        None
+
+    Example:
+        >>> compile('myapp', 'src/include', 'src/lib')
+        # Compiles all source files in src/lib/ and adds them to myapp.lib
+    """
     print(f"Building additionnal folder : {folder}")
     bin_ca65 = ['ca65']
     fichier_o = ""
@@ -936,7 +1332,26 @@ def compile(name: str, arg_include: str, folder: str):
                 print(f"[INFO] {fichier} not built")
 
 
-def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str):
+def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str) -> int | None:
+    """
+    Generates a library file (.lib) for a binary by compiling all source files.
+
+    Reads the project configuration to identify which files should be excluded
+    from the library (files listed in the [[bin]] section). Compiles all .s, .c, and .asm
+    files (except excluded ones) and assembles them into a library file using ca65 and ar65.
+
+    Args:
+        name: Base name for the library file (without extension).
+        arg_include: Space-separated string of C include directory paths.
+        arg_include_asm: Space-separated string of assembly include directory paths.
+
+    Returns:
+        int | None: Returns -1 if assembly fails, None on success.
+
+    Example:
+        >>> generate_lib_for_bin('myapp', 'src/include', 'src/asm')
+        # Generates myapp.lib from all source files except those in [[bin]] section
+    """
 
     # This code read bpm.tml and keep additionnal binary in order to exclude them from lib generation
     file_path = "bpm.tml"
@@ -1011,7 +1426,25 @@ def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str):
 
     return nb_of_files
 
-def check_src_with_target_file(filesrc: str, object_file:str) -> bool:
+def check_src_with_target_file(filesrc: str, object_file: str) -> bool:
+    """
+    Checks if source file is newer than target file.
+
+    Compares the modification timestamps of the source file and the target (object) file.
+    Returns True if the source file is newer (or if the target file doesn't exist),
+    indicating that the target needs to be rebuilt.
+
+    Args:
+        filesrc: Path to the source file.
+        object_file: Path to the target/compiled file.
+
+    Returns:
+        bool: True if source is newer than target or target doesn't exist, False otherwise.
+
+    Example:
+        >>> check_src_with_target_file('src/main.c', 'bpmtmp/main.o')
+        # Returns True if main.c was modified after main.o was built
+    """
     generate = False
 
     if os.path.exists(object_file):
@@ -1027,7 +1460,25 @@ def check_src_with_target_file(filesrc: str, object_file:str) -> bool:
     return generate
 
 
-def fix_toml_file(key, value):
+def fix_toml_file(key: str, value: str) -> None:
+    """
+    Fixes the project configuration file by adding missing properties.
+
+    Ensures that the specified key exists in the 'package' section of bpm.tml.
+    If the 'package' section doesn't exist, it is created. If the key already exists,
+    its value is preserved; otherwise, it is added with the specified value.
+
+    Args:
+        key: The property key to add to the 'package' section.
+        value: The value to assign to the property.
+
+    Returns:
+        None
+
+    Example:
+        >>> fix_toml_file('templatecode', '')
+        # Ensures 'templatecode' property exists in the package section of bpm.tml
+    """
     with open("bpm.tml", "r") as fichier:
         data = toml.load(fichier)
 
@@ -1041,7 +1492,24 @@ def fix_toml_file(key, value):
     with open("bpm.tml", "w") as fichier:
         toml.dump(data, fichier)
 
-def build(args):
+def build(args: list[str]) -> int | None:
+    """
+    Builds the Orix project based on configuration.
+
+    Main build function that compiles and assembles the project according to its configuration.
+    Supports different code types (lib, bin, rom, bank_kernel_module) and handles dependencies.
+    Verifies required tools (cl65, ar65) are installed before proceeding.
+
+    Args:
+        args: Command line arguments passed to the build command.
+
+    Returns:
+        int | None: Returns 1 on error (missing files, tools, or configuration), None on success.
+
+    Example:
+        >>> build(['bpm', 'build'])
+        # Builds the current project
+    """
 
     if not os.path.exists(toml_file):
         print("This project is not initialized (Missing bpm.tml)")
@@ -1154,15 +1622,15 @@ def build(args):
             print(f"{len(dependencies)} Dependencies detected ...")
             for key, value in dependencies.items():
                 file_to_compile_c = repertoire + name + ".c"
-                if os.path.exists(file_to_compile_c):
-                    arg_include_c = arg_include_c + f" orixlibs/{key}/usr/include/"
-                    arg_ld_libs = arg_ld_libs + f"orixlibs/{key}/usr/share/{key}/{value}/{key}.lib "
-                else:
+                #if os.path.exists(file_to_compile_c):
+                arg_include_c = arg_include_c + f" orixlibs/{key}/usr/include/"
+                arg_ld_libs = arg_ld_libs + f"orixlibs/{key}/usr/share/{key}/{value}/{key}.lib "
+                #else:
                     # Assembly file
                     #arg_include = arg_include + "-I "
                     #arg_include = arg_include + f" orixlibs/{key}/usr/include/asm/"
                    #arg_include_asm.append("--asm-include-dir")
-                    arg_include_asm = arg_include_asm + f"orixlibs/{key}/usr/include/asm/ "
+                arg_include_asm = arg_include_asm + f"orixlibs/{key}/usr/include/asm/ "
 #                llo_detected = False
                 #if data["dynamiclibs"] and "dynamiclibs" in data and  key in data["dynamiclibs"]:
                 # if "dynamiclibs" in data:
@@ -1173,6 +1641,7 @@ def build(args):
 
                 # if llo_detected == False:
                 #     arg_ld_libs.append(f"orixlibs/{key}/usr/share/{key}/{value}/{key}.lib")
+
 
 
     path_etc_bpm = f"{build_folder}/etc/bpm"
@@ -1189,11 +1658,14 @@ def build(args):
     if plugins_installed['orixsdk']:
         home_directory = os.path.expanduser('~')
         path_orixsdk = f"{home_directory}/.bpm/plugins/orixsdk/{orixsdk_version}/orix-sdk-master/macros/"
-        arg_include = arg_include + "-I "
+        #arg_include = arg_include + "-I "
         arg_include = arg_include + path_orixsdk
 
         #arg_include_asm.append("--asm-include-dir")
         arg_include_asm = arg_include_asm + f"{home_directory}/.bpm/plugins/orixsdk/{orixsdk_version}/orix-sdk-master/macros/ "
+
+    ###########################################
+    # ROM
 
     if codetype == "rom":
         rom_path = f"{build_folder}/usr/share/{name}/{version}/"
@@ -1284,10 +1756,7 @@ def build(args):
         # for C
         #build_without_cl65_c_files(arg_include_c, arg_include_asm, arg_ld_libs, f"src/{name}.s", bpm_tmp_folder, name, force_build, binname_to_build)
 
-
-
     if codetype == "bin":
-
         if not os.path.exists(f"{build_folder}/bin/"):
             os.makedirs(f"{build_folder}/bin/", mode=0o755, exist_ok=True)
 
@@ -1577,16 +2046,19 @@ def build(args):
         if not os.path.exists(f"{build_folder}/bin/"):
             os.makedirs(f"{build_folder}/bin/", mode=0o755, exist_ok=True)
 
+
+
         for bin_entry in data["bin"]:
             if "name" in bin_entry:
                 print(f"Building binary : {bin_entry['name']}")
                 binname = bin_entry["name"]
                 key = f"path_{binname}"
                 file_to_compile_c = bin_entry[key]
+                print(key)
                 #print(file_to_compile_c)
                 if os.path.exists(file_to_compile_c):
                     try:
-                        build_without_cl65_c_files(arg_include, arg_include_asm, arg_ld_libs, file_to_compile_c, bpm_tmp_folder, name, generate_bin_files_section, name)
+                        build_without_cl65_c_files(arg_include + ' ' + arg_include_c, arg_include_asm, arg_ld_libs, file_to_compile_c, bpm_tmp_folder, name, generate_bin_files_section, name)
                         # Perform reloc_bin
                         resultat = subprocess.run(["python3" , reloc_bin_path, "-o", bpm_tmp_folder + binname, '-2', bpm_tmp_folder + f'/{name}_2048', bpm_tmp_folder + f'/{name}_2304'], check=True, capture_output=False, text=True)
 
@@ -1595,11 +2067,28 @@ def build(args):
                         return 1
                     shutil.copy(bpm_tmp_folder + binname, f"{build_folder}/bin/" + bin_entry["name"])
                     print("Built : " + f"{build_folder}/bin/" + bin_entry["name"])
-                    return 0
+
                 else:
                     print(f"{file_to_compile_c} not found, can not build {binname} binary")
+                    return 1
 
-def usage():
+    return 0
+
+def usage() -> None:
+    """
+    Displays BPM usage information and help message.
+
+    Shows the version, documentation URL, available options, and all supported commands
+    with brief descriptions. This is the main help function called when bpm is invoked
+    without arguments or with invalid commands.
+
+    Returns:
+        None
+
+    Example:
+        >>> usage()
+        # Displays complete BPM usage information
+    """
     print(f"Orix build and package manager ({VERSION_BPM})\n")
     print("Documentation : https://orix-software.github.io/bpm/\n")
 
@@ -1631,7 +2120,28 @@ def usage():
     print("    \033[1;36mpackage     \033[0m    Manage package")
     print("    \033[1;36maddsrc      \033[0m    Add src folder to build manifest file")
 
-def plugins_detect(mode):
+def plugins_detect(mode: str) -> None:
+    """
+    Detects and reports the installation status of BPM plugins.
+
+    Scans for installed plugins in the ~/.bpm/plugins directory and updates the
+    plugins_installed dictionary. Can operate in different modes:
+    - "display": Shows which plugins are installed (with version info) or not
+    - "detect": Updates plugins_installed dictionary without display
+    - "update_and_force_new_version_for_next_project": Installs missing plugins and forces their version for new projects
+
+    Args:
+        mode: Operation mode - "display", "detect", or "update_and_force_new_version_for_next_project".
+
+    Returns:
+        None: Updates the global plugins_installed dictionary.
+
+    Example:
+        >>> plugins_detect("display")
+        # Displays installation status of all plugins
+        >>> plugins_detect("detect")
+        # Updates plugins_installed dictionary without displaying anything
+    """
     force_version_for_new_project = 0
 
     for cle, valeur in plugins_description.items():
@@ -1735,7 +2245,26 @@ def plugins_detect(mode):
                 else:
                     plugins_installed['generatedoc'] = True
 
-def plugins(args):
+def plugins(args: list[str]) -> int | None:
+    """
+    Manages BPM plugins installation and updates.
+
+    Handles the 'bpm plugins' command which allows installing specific plugins
+    or updating all available plugins. Available plugins include orixsdk, asm_bin_tpl,
+    md2hlp, asm_rom_tpl, github_action, and generatedoc.
+
+    Args:
+        args: Command line arguments passed to the plugins command.
+
+    Returns:
+        int | None: Returns 0 when displaying help, None otherwise.
+
+    Example:
+        >>> plugins(['bpm', 'plugins', 'install', 'orixsdk'])
+        # Installs the orixsdk plugin
+        >>> plugins(['bpm', 'plugins', 'update'])
+        # Updates all available plugins
+    """
     if len(args) == 3:
         if args[2] == "-h":
             print("Manage plugins\n")
@@ -1798,7 +2327,23 @@ def plugins(args):
         plugins_detect("display")
 
 
-def modify_local_toml_key(toml_file, new_name, section, property):
+def modify_local_toml_key(toml_file: str, new_name: str, section: str, property: str) -> None:
+    """
+    Modifies the value of a specific property in a section of a TOML file.
+
+    Args:
+        toml_file: Path to the TOML file to modify.
+        new_name: New value to assign to the property.
+        section: Name of the section in the TOML file (e.g., 'package').
+        property: Name of the property to modify in the section.
+
+    Returns:
+        None: The function directly modifies the file and has no return value.
+
+    Example:
+        >>> modify_local_toml_key('bpm.tml', 'mkdocs build', 'package', 'web_doc_command')
+        # Updates the 'web_doc_command' property in the [package] section with the value 'mkdocs build'
+    """
     # Lire le fichier TOML
     with open(toml_file, 'r') as fichier:
         contenu = toml.load(fichier)
@@ -1825,7 +2370,27 @@ def print_frame(str_to_display, sep):
         print(symbs[5], end = '')
     print(symbs[10])
 
-def manage_config(args):
+def manage_config(args: list[str]) -> int | None:
+    """
+    Manages BPM project and main configuration settings.
+
+    Handles the 'bpm config' command which allows setting and adding configuration
+    parameters for both main (global) and project-specific settings. Supports operations
+    like setting main config values, project config values, and adding binaries or
+    dynamic libraries to the project.
+
+    Args:
+        args: Command line arguments passed to the config command.
+
+    Returns:
+        int | None: Returns 0 on success, 1 on error, or None for normal completion.
+
+    Example:
+        >>> manage_config(['bpm', 'config', 'set', 'main', 'oricutron_path', '/usr/bin/oricutron'])
+        # Sets the Oricutron path in main config
+        >>> manage_config(['bpm', 'config', 'add', 'project', 'binary', 'myapp', 'src/myapp.c'])
+        # Adds a binary to the project configuration
+    """
     valid_parameters_main = ['oricutron_path' , 'oricutron_replace_autoboot_run' , 'default_rom_oricutron_for_code']
     valid_parameters_main_desc = ['                  Set Oricutron path for main (general behavior), value must be path of Oricutron binary with filename binary in the path',
                                   '  Set False or True. False will not modify /etc/autoboot in Oricutron',
@@ -2057,7 +2622,24 @@ def manage_config(args):
             print(f"{key}={value}")
 
 
-def publish(filename: str, args, mode):
+def publish(filename: str, args: list[str], mode: str) -> int:
+    """
+    Publishes or unpublishes a package to/from the Orix repository.
+
+    Args:
+        filename: Path to the file to publish.
+        args: Command line arguments passed to the publish command.
+        mode: Either 'publish' to add a package or 'unpublish' to remove a package.
+
+    Returns:
+        int: 0 on success, 1 on failure.
+
+    Example:
+        >>> publish('build/lib/my_package.tar.gz', ['bpm', 'publish', '--alpha'], 'publish')
+        # Publishes the package to the alpha repository
+        >>> publish('build/lib/my_package.tar.gz', ['bpm', 'unpublish', '--official'], 'unpublish')
+        # Removes the package from the official repository
+    """
     repo = "alpha"
     if len(args) == 3:
         if mode == "publish":
@@ -2149,7 +2731,27 @@ def publish(filename: str, args, mode):
             print(f"API response: {response.text}")
             return 1
 
-def install_tpl_from_github(plugin_name, replace_for_next_version):
+def install_tpl_from_github(plugin_name: str, replace_for_next_version: int) -> int | None:
+    """
+    Installs a template/plugin from GitHub repository.
+
+    Downloads the plugin archive from GitHub, extracts it to ~/.bpm/plugins/{plugin_name}/{version},
+    and optionally sets this version as default for new projects.
+
+    Args:
+        plugin_name: Name of the plugin/template to install.
+        replace_for_next_version: If 1, automatically sets this version for new projects without prompting.
+                                   If 0, asks the user for confirmation.
+
+    Returns:
+        int | None: Returns 1 on failure, None on success.
+
+    Example:
+        >>> install_tpl_from_github('asm_bin_tpl', 0)
+        # Installs the asm_bin_tpl plugin and prompts to set it as default for new projects
+        >>> install_tpl_from_github('asm_bin_tpl', 1)
+        # Installs the asm_bin_tpl plugin and automatically sets it as default
+    """
     # Chatgpt:
     # Si le folder ~/.bpm/tpl/asm_bin_tpl/ n'existe pas, telecharge https://github.com/assinie/new-project/archive/refs/heads/main.zip, dezippe le dans ~/.bpm/tpl/
     # Définir le chemin du dossier asm_bin_tpl
@@ -2210,7 +2812,20 @@ def install_tpl_from_github(plugin_name, replace_for_next_version):
         print(f"Already installed : {plugin_name}")
 
 
-def install_md2hlp():
+def install_md2hlp() -> None:
+    """
+    Installs the md2hlp tool from GitHub repository.
+
+    Downloads the md2hlp archive from GitHub and extracts it to ~/.bpm/md2hlp/.
+    The md2hlp tool is used for converting Markdown documentation to Orix help format.
+
+    Returns:
+        None
+
+    Example:
+        >>> install_md2hlp()
+        # Installs md2hlp from GitHub to ~/.bpm/md2hlp/
+    """
     # Chatgpt:
     # Si le folder ~/.bpm/md2hlp/ n'existe pas, telecharge https://github.com/assinie/md2hlp/archive/refs/heads/master.zip, dezippe le dans ~/.bpm/md2hlp/
     print("Installing md2hlp")
@@ -2234,7 +2849,24 @@ def install_md2hlp():
     else:
         print("Download error. Error code :", response.status_code)
 
-def build_doc(toml_file):
+def build_doc(toml_file: str) -> int | None:
+    """
+    Builds documentation for the project from Markdown files.
+
+    Uses md2hlp to convert Markdown files (.md) to Orix help format (.hlp),
+    and optionally uses generatedoc for additional documentation generation.
+    Automatically installs required tools (md2hlp, generatedoc) if not already present.
+
+    Args:
+        toml_file: Path to the project configuration file (bpm.tml).
+
+    Returns:
+        int | None: Returns 0 if project is not initialized (missing bpm.tml), None otherwise.
+
+    Example:
+        >>> build_doc('bpm.tml')
+        # Builds documentation from Markdown files in the docs/ folder
+    """
     md2hlp_generate = False
     generatedoc_generate = False
     web_doc_command = ""
@@ -2255,6 +2887,7 @@ def build_doc(toml_file):
 
     if not plugins_installed['generatedoc']:
         install_tpl_from_github("generatedoc", 0)
+
     plugins_detect("detect")
 
     if not plugins_installed['generatedoc']:
@@ -2288,6 +2921,7 @@ def build_doc(toml_file):
 
         if "default_generatedoc_version" in package:
             default_generatedoc_version = package["default_generatedoc_version"]
+
         else:
             main_config_data = read_main_config_file()
             if "main" in main_config_data:
@@ -2336,6 +2970,7 @@ def build_doc(toml_file):
         home_directory = os.path.expanduser('~')
         generatedoc_cmd_assembly = home_directory + f"/.bpm/plugins/generatedoc/{default_generatedoc_version}/generatedoc-main/src/ca65todoc.py"
         generatedoc_cmd_c = home_directory + f"/.bpm/plugins/generatedoc/{default_generatedoc_version}/generatedoc-main/src/ca65todoc_c_proto.py"
+        generatedoc_cmd_macro = home_directory + f"/.bpm/plugins/generatedoc/{default_generatedoc_version}/generatedoc-main/src/ca65macro_to_doc.py"
 
         path_version = ''
         if mike_management == False:
@@ -2343,21 +2978,54 @@ def build_doc(toml_file):
                 os.makedirs(f"{docs_folder}/{version}/")
                 path_version = version
 
+        nav_for_mkdocs_assembly = "    - Assembly Routines:\n"
+        nav_for_mkdocs_C = "    - C Functions:\n"
+        for fichier in os.listdir("docs/"):
+            print(fichier)
+            if fichier.endswith(".md") and fichier != "index.md":
+                if fichier.startswith("_"):
+                    nav_for_mkdocs_C = nav_for_mkdocs_C + f"        - {fichier}: {fichier}\n"
+                else:
+                    nav_for_mkdocs_assembly = nav_for_mkdocs_assembly + f"        - {fichier}: {fichier}\n"
+
+
+        for dossier_actuel, sous_dossiers, fichiers in os.walk("src/include/"):
+            for fichier in fichiers:
+                if fichier.endswith(".mac"):
+                    chemin_complet = os.path.join(dossier_actuel, fichier)
+                    print(print(f"Processing {chemin_complet}"))
+                    generate = False
+                    outputfile = fichier.replace('.mac', "_macro.md")
+                    generate = check_src_with_target_file(chemin_complet, f"{docs_folder}/{path_version}/{outputfile}")
+                    if generate == True and os.path.getsize(f"{chemin_complet}") != 0:
+
+                        print(f"[ca65macro_to_doc] Generating doc for {chemin_complet} to {docs_folder}/{outputfile}")
+                        #ca65todoc_c_proto.py
+                        if fichier.endswith('.mac'):
+                            resultat = subprocess.run(['python3', generatedoc_cmd_macro, chemin_complet, f"{docs_folder}/{outputfile}"], check=True, capture_output=True, text=True)
+
+
 
         for fichier in os.listdir("src"):
             # Vérifier si le fichier a l'extension .md
             generate = False
+
             if fichier.endswith(".s"):
                 my_file = fichier.replace('.s', ".md")
+
                 generate = check_src_with_target_file(f"src/{fichier}", f"{docs_folder}/{path_version}/{my_file}")
                 if generate == True and os.path.getsize(f"src/{fichier}") != 0:
                     print(f"[ca65tomd] Generating doc for src/{fichier} to {docs_folder}/{path_version}/{my_file}")
                     #ca65todoc_c_proto.py
+
                     if fichier.startswith('_'):
                         resultat = subprocess.run(['python3', generatedoc_cmd_c, f"src/{fichier}", f"{docs_folder}/{path_version}/{my_file}"], check=True, capture_output=True, text=True)
                     else:
                         resultat = subprocess.run(['python3', generatedoc_cmd_assembly, f"src/{fichier}", f"{docs_folder}/{path_version}/{my_file}"], check=True, capture_output=True, text=True)
 
+        print("Add this into nav section in mkdocs.yml :")
+        print(nav_for_mkdocs_assembly)
+        print(nav_for_mkdocs_C)
         # web_doc_command
         if web_doc_command != "":
             # docs_folder
@@ -2371,6 +3039,7 @@ def build_doc(toml_file):
                 except subprocess.CalledProcessError as e:
                     print(f"Error during web doc command execution: {e.stderr}")
             else:
+
                 web_doc_command = f'mike deploy {version} --allow-empty'
                 print(f"Executing {web_doc_command}")
                 try:
@@ -2378,9 +3047,34 @@ def build_doc(toml_file):
                     print(resultat.stdout)
                 except subprocess.CalledProcessError as e:
                     print(f"Error during web doc command execution: {e.stderr}")
+                web_doc_command_set_default = f'mike deploy {version} --allow-empty'
+                print(f"Setting default documentation version: {version}")
+                try:
+                    resultat = subprocess.run('cd ' + folder_conf + ' && ' + web_doc_command_set_default, shell=True, check=True, capture_output=False, text=True)
+                    print(resultat.stdout)
+                except subprocess.CalledProcessError as e:
+                    print(f"Error during web doc command execution: {e.stderr}")
 
 
-def update_package(args):
+
+def update_package(args: list[str]) -> int | None:
+    """
+    Updates package dependencies in the project configuration.
+
+    Reads dependencies from the project's bpm.tml file, removes each dependency,
+    and re-adds it to ensure the latest version is referenced. Creates an 'orixlibs'
+    directory if it doesn't exist.
+
+    Args:
+        args: Command line arguments (currently unused, kept for compatibility).
+
+    Returns:
+        int | None: Returns 1 if project is not initialized (missing bpm.tml), None otherwise.
+
+    Example:
+        >>> update_package(['bpm', 'update'])
+        # Updates all dependencies in the project configuration
+    """
     if not os.path.exists(toml_file):
         print("This project is not initialized (Missing bpm.tml)")
         return 1
@@ -2399,7 +3093,21 @@ def update_package(args):
             add_dependency_to_toml(toml_file, f"{key}@{value}")
 
 
-def read_main_config_file():
+def read_main_config_file() -> dict | None:
+    """
+    Reads and parses the main BPM configuration file.
+
+    Loads the main configuration file located at ~/.bpm/bpm and returns its contents
+    as a dictionary. The main config contains default settings used across all projects.
+
+    Returns:
+        dict | None: A dictionary containing the configuration data if the file exists,
+                     None if the file is not found.
+
+    Example:
+        >>> config = read_main_config_file()
+        # Returns the main BPM configuration as a dictionary
+    """
     # Returns array of the content of main config file
     try:
         # Lire le fichier TOML
@@ -2409,7 +3117,55 @@ def read_main_config_file():
     except FileNotFoundError:
         print(f"'{toml_file}' not found")
 
-def execute_binaries(path_oricutron, orix_run_pre_script, oricutron_replace_autoboot_run, binary_to_launch, bin_oricutron, current_pwd, bpm_tmp_folder, names, extra_arg, code_type):
+def execute_binaries(
+    path_oricutron: str,
+    orix_run_pre_script: str,
+    oricutron_replace_autoboot_run: str,
+    binary_to_launch: str,
+    bin_oricutron: str,
+    current_pwd: str,
+    bpm_tmp_folder: str,
+    names: dict[str, str],
+    extra_arg: dict[str, str],
+    code_type: str
+) -> None:
+    """
+    Executes binaries using Oricutron emulator.
+
+    Prepares the Oricutron environment, configures the AUTOBOOT file with the specified
+    binaries, and runs the emulator. Handles special cases like bank_kernel_module
+    and manages autoboot file backup/restoration.
+
+    Args:
+        path_oricutron: Path to the Oricutron emulator directory.
+        orix_run_pre_script: Path to a script to execute before running binaries.
+        oricutron_replace_autoboot_run: If "True", replaces the AUTOBOOT file.
+        binary_to_launch: Specific binary to launch (empty string to launch all).
+        bin_oricutron: Path to the Oricutron executable.
+        current_pwd: Current working directory to return to after execution.
+        bpm_tmp_folder: Temporary folder path for backing up files.
+        names: Dictionary of all binary names to build/execute.
+        extra_arg: Dictionary of extra arguments for each binary.
+        code_type: Type of code being executed (e.g., "bank_kernel_module").
+
+    Returns:
+        None
+
+    Example:
+        >>> execute_binaries(
+        ...     "/path/to/oricutron",
+        ...     "",
+        ...     "True",
+        ...     "myapp",
+        ...     "/usr/bin/oricutron",
+        ...     os.getcwd(),
+        ...     "bpmtmp/",
+        ...     {"myapp": "myapp.bin"},
+        ...     {"myapp": ""},
+        ...     "rom"
+        ... )
+        # Executes myapp binary using Oricutron
+    """
     # names : all binaries to name to build
 
     autoboot_oricutron_folder = "/sdcard/ETC/AUTOBOOT"
@@ -2486,7 +3242,26 @@ def execute_binaries(path_oricutron, orix_run_pre_script, oricutron_replace_auto
             shutil.copy(bpm_tmp_folder + "AUTOBOOT_OLD", full_autoboot_oricutron_folder)
 
 
-def run_bin(args):
+def run_bin(args: list[str]) -> int | None:
+    """
+    Runs the project binaries using Oricutron emulator.
+
+    Parses command line arguments to determine which binary to launch, prepares
+    the Oricutron environment with the appropriate files (ROM, binaries, modules),
+    and executes the project. Supports different code types: rom, bin, bank_kernel_module, and lib.
+
+    Args:
+        args: Command line arguments passed to the run command.
+
+    Returns:
+        int | None: Returns 1 on error (missing files, invalid paths, etc.), None on success.
+
+    Example:
+        >>> run_bin(['bpm', 'run', '--bin', 'myapp'])
+        # Runs the 'myapp' binary using Oricutron
+        >>> run_bin(['bpm', 'run'])
+        # Runs all binaries defined in the project
+    """
     bpm_tmp_folder = "bpmtmp/"
     verbose_option_found = False
     old_autoboot_exists = False
@@ -2765,34 +3540,94 @@ def dynamic_lib(args):
         else:
             print("'dependencies' section not found in bpm.tml")
 
-def verify_tml(display_error: bool = True) -> dict:
+def verify_tml(display_error: bool = True) -> dict | None:
+    """
+    Verifies and upgrades the project configuration file (bpm.tml).
+
+    Reads the local configuration file and checks if all required properties exist
+    in the 'package' section. If any property is missing, it adds it with a default value.
+    Also reads the main configuration file to get default values for some properties.
+
+    Args:
+        display_error: If True, displays error messages when configuration file is not found.
+
+    Returns:
+        dict | None: Returns the configuration dictionary if successful, None if the
+                     local configuration file could not be read.
+
+    Example:
+        >>> config = verify_tml()
+        # Verifies bpm.tml and returns the configuration, upgrading it with default properties if needed
+        >>> config = verify_tml(False)
+        # Same but suppresses error messages if file is not found
+    """
 
     conf = read_local_config_file(display_error)
     if conf is None:
         return None
+
+
+    main_config_data = read_main_config_file()
+
+
+
+    if "main" in main_config_data:
+        main_properties = main_config_data["main"]
+        default_generatedoc_version = main_properties["default_generatedoc_version"]
+        if default_generatedoc_version == "":
+            default_generatedoc_version = "2026.3"
+
+
+
+    if not "docsfolder" in conf["package"]:
+
+        docsfolder = "mkdocs/docs/"
+        if not os.path.exists(docsfolder):
+            os.makedirs(docsfolder, exist_ok=True)
+        print("Upgrading configuration file bpm.tml with new properties : docsfolder with value " + docsfolder)
+        modify_local_toml_key('bpm.tml', docsfolder, 'package', 'docsfolder')
+
+    if not "orixsdk_version" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties : orixsdk_version with value 2023.3.0")
+        modify_local_toml_key('bpm.tml', "2023.3.0", 'package', 'orixsdk_version')
+
+
     if not "documentation" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', '', 'package', 'documentation')
 
     if not "mike_management" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', 'False', 'package', 'mike_management')
 
     if not "orix_minimal_kernel_version" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', '', 'package', 'orix_minimal_kernel_version')
 
     if not "enable_publish" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', 'True', 'package', 'enable_publish')
 
     if not "enable_build" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', 'True', 'package', 'enable_build')
 
     if not "lib" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', 'True', 'package', 'lib')
 
     if not "rom_compatible" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', 'False', 'package', 'rom_compatible')
 
     if not "web_doc_command" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties")
         modify_local_toml_key('bpm.tml', 'mkdocs build', 'package', 'web_doc_command')
+
+    if not "default_generatedoc_version" in conf["package"]:
+        print("Upgrading configuration file bpm.tml with new properties : default_generatedoc_version with value " + default_generatedoc_version)
+        modify_local_toml_key('bpm.tml', default_generatedoc_version, 'package', 'default_generatedoc_version')
+
 
 
     return conf
@@ -2857,6 +3692,7 @@ def main():
     if action == 'run':
         if enable_build == 'False':
             print("Build is disabled for this project (enable_build = False)")
+            ret = 0
         else:
             ret = build(sys.argv)
 
