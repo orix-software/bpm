@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.2"
+VERSION_BPM = "2026.4.3"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -650,7 +650,7 @@ def remove_dependency_from_toml(dependency_name: str) -> None:
     if "dependencies" in data and dependency_name in data["dependencies"]:
         del data["dependencies"][dependency_name]
         print(f"{dependency_name} uninstalled")
-        if os.path.isfile("orixlibs/" + dependency_name):
+        if os.path.isdir("orixlibs/" + dependency_name):
             shutil.rmtree("orixlibs/" + dependency_name)
         # Écrire les modifications dans le fichier TOML
         with open(toml_file, 'w') as file:
