@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.3.3"
+VERSION_BPM = "2026.4.1"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -1270,12 +1270,7 @@ def convert_str_to_array(arg_include_asm: str) -> list[str]:
         ['-Isrc/asm', '-Isrc/include']
     """
 
-    arg_include_asm_tab = arg_include_asm.strip().split(' ')
-    arg_include_asm_for_ca65 = []
-    for index, valeur in enumerate(arg_include_asm_tab):
-        arg_include_asm_for_ca65.append('-I' + arg_include_asm_tab[index])
-
-    return arg_include_asm_for_ca65
+    return ['-I' + path for path in arg_include_asm.split()]
 
 def compile(name: str, arg_include: str, folder: str) -> None:
     """
@@ -1674,8 +1669,7 @@ def build(args: list[str]) -> int | None:
         if templatecode == "asm_rom_tpl":
 
             if os.path.exists(f"macros"):
-                arg_include = arg_include + "-I"
-                arg_include = arg_include + f" ."
+                arg_include = arg_include + " ."
 
             home_directory = os.path.expanduser('~')
             path_orixsdk = f"{home_directory}/.bpm/plugins/asm_rom_tpl/{asm_rom_tpl_version}/orix-cart-master/cfg/rom.cfg"
@@ -1693,7 +1687,7 @@ def build(args: list[str]) -> int | None:
         print(f"Build : {file_to_compile_s}")
         cmd_cl65 = ['ca65']
         arg_cl65 = ['-ttelestrat', file_to_compile_s, "-o", bpm_tmp_folder + name + ".ld65", "--include-dir", "src/include"]
-        resultat = subprocess.run(cmd_cl65 + arg_include + arg_cl65, check=True, capture_output=False, text=True)
+        resultat = subprocess.run(cmd_cl65 + convert_str_to_array(arg_include) + arg_cl65, check=True, capture_output=False, text=True)
 
 
         cmd_ld65 = ['ld65']
@@ -2701,7 +2695,7 @@ def publish(filename: str, args: list[str], mode: str) -> int:
         encoded_description = urllib.parse.quote(description)
         print(f"Publishing {name} version {version} to {repo} repo...")
         url = f"http://api.orix.oric.org/v1/libtgz?cpu={cpu}&repo={repo}&version={version}&name={name}&codetype={codetype}&action={action}&description={encoded_description}&documentation={documentation}&key=" + publish_key
-
+        print(url)
         with open(filename, 'rb') as fichier:
             fichiers = {filename: fichier}  # Préparer le fichier pour l'envoi
 
@@ -3168,6 +3162,7 @@ def execute_binaries(
     """
     # names : all binaries to name to build
 
+    old_autoboot_exists = False
     autoboot_oricutron_folder = "/sdcard/ETC/AUTOBOOT"
     full_autoboot_oricutron_folder = path_oricutron + autoboot_oricutron_folder
     full_autoboot_oricutron_folder_etc = path_oricutron + "/sdcard/ETC/"
@@ -3278,7 +3273,7 @@ def run_bin(args: list[str]) -> int | None:
             pos_extra_arg = 3
 
 
-        if sys.argv[3] == '--':
+        if len(sys.argv) > 3 and sys.argv[3] == '--':
             pos_extra_arg = 4
 
 
@@ -3390,10 +3385,25 @@ def run_bin(args: list[str]) -> int | None:
         if not os.path.exists(path_oricutron + '/' + path_to_oricutron_rom):
             os.makedirs(path_oricutron + '/' + path_to_oricutron_rom, exist_ok=True)
 
-        shutil.copy(f"{build_folder}/usr/share/{name}/{version}/{name}.rom", path_oricutron + '/' + path_to_oricutron_rom)
+        rom_built = f"{build_folder}/usr/share/{name}/{version}/{name}.rom"
+        if not os.path.isfile(rom_built):
+            print(f"Error : {rom_built} not found, build the project first")
+            return 1
 
+        shutil.copy(rom_built, path_oricutron + '/' + path_to_oricutron_rom)
+
+        # Copy the ROM into Oricutron's roms folder, where twilighte.cfg points to
+        oricutron_roms_folder = path_oricutron + "/roms/"
+        os.makedirs(oricutron_roms_folder, exist_ok=True)
+        shutil.copy(rom_built, oricutron_roms_folder + f"{name}.rom")
+        if verbose_option_found:
+            print(f"Copy {rom_built} to {oricutron_roms_folder}{name}.rom")
+        path_rom_for_twilighte_cfg = f"roms/{name}"
 
         path_twilighte_board_cfg_plugin = path_oricutron + "/plugins/twilighte_board/twilighte.cfg"
+        if not os.path.isfile(path_twilighte_board_cfg_plugin):
+            print(f"Error : {path_twilighte_board_cfg_plugin} not found, cannot register the ROM in Oricutron")
+            return 1
         with open(path_twilighte_board_cfg_plugin, "r") as file:
             lines = file.readlines()
 
@@ -3416,15 +3426,25 @@ def run_bin(args: list[str]) -> int | None:
         with open(path_twilighte_board_cfg_plugin, "w") as file:
             for line in lines:
                 if f"twilbank{default_rom_oricutron_for_code_str}" in line:
-                    #print(f"Writing !!!twilbankrom{default_rom_oricutron_for_code_str}")
                     twilbank_found = True
-                    file.write(f"twilbank{default_rom_oricutron_for_code_str}='{path_to_oricutron_rom}/{name}'\n")
-                    break
+                    file.write(f"twilbank{default_rom_oricutron_for_code_str}='{path_rom_for_twilighte_cfg}'\n")
                 else:
                     file.write(line)
 
             if not twilbank_found:
-                    file.write(f"twilbank{default_rom_oricutron_for_code_str}='{path_to_oricutron_rom}/{name}'\n")
+                if lines and not lines[-1].endswith("\n"):
+                    file.write("\n")
+                file.write(f"twilbank{default_rom_oricutron_for_code_str}='{path_rom_for_twilighte_cfg}'\n")
+
+        os.chdir(path_oricutron)
+        try:
+            print(f"Execute : {bin_oricutron}")
+            subprocess.run([bin_oricutron], check=True)
+        except Exception as e:
+            print(f"Error : {e}")
+            return 1
+        finally:
+            os.chdir(current_pwd)
 
     # if codetype == "bin":
     #     print(path_oricutron + '/sdcard/bin')

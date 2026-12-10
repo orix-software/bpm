@@ -1,6 +1,6 @@
 site_name: bpm v2026.3 DOCUMENTATION
 
-site_dir: ../docs
+site_dir: ../docs/
 
 
 dev_addr: '172.30.72.43:8002'

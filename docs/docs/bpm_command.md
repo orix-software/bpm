@@ -100,6 +100,13 @@ Build project documentation. Uses mkdocs by default or the tool specified in the
 bpm doc
 ```
 
+## Using mike (multiples versions in a repo)
+
+Change mike_management value to True in bpm.tml
+In github, configure github pages, in order to use "gh-pages" branch
+
+
+
 ## md2hlp plugin
 
 All docs/{name}.md will be generated into .hlp (for man orix command) and inserted in "build/usr/share/man/".
@@ -353,14 +360,15 @@ bpm unpublish --alpha
 
 Manage BPM plugins. Plugins extend BPM functionality with additional features.
 
-
 A plugin is a tool in order to manage some part of the development. Each day, bpm will try to update plugins, and will ask if plugin must be installed
 
 ## bpm plugins
 
 Usage : bpm plugins
 
-## bpm plugins install
+## bpm plugins install or update
+
+Use :  install <plugin_name> to force to get last version of the plugin_name
 
 Usage : bpm plugins install [plugin_name] [--replace-for-new-project]
 
