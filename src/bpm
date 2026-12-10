@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.1"
+VERSION_BPM = "2026.4.2"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -1149,14 +1149,33 @@ def build_package(source_dir: str, output_filename: str, name: str, version: str
         source_dir = "src/include/"
         destination_dir = f"{build_folder}/usr/include/asm"
 
-        # Récupère tous les fichiers .inc dans le répertoire source
-        for file_path in glob.glob(os.path.join(source_dir, "*.inc")):
-            # Copie chaque fichier vers le répertoire de destination
-            shutil.copy(file_path, destination_dir)
+        # Copy all .inc and .mac files, including the ones in sub folders (ex : src/include/sys/socket.mac).
+        # Each file is copied :
+        # - at the root of usr/include/asm (ex : asm/socket.mac), because projects use '.include "socket.mac"'
+        #   with -I orixlibs/<lib>/usr/include/asm/
+        # - and keeping its sub folder (ex : asm/sys/socket.mac), for '.include "sys/socket.mac"'
+        # os.walk returns src/include/ first : a file at the root wins over a file with the same name in a sub folder
+        copied_at_root = {}
+        for root, dirs, files in os.walk(source_dir):
+            dirs.sort()
+            for file in sorted(files):
+                if not (file.endswith(".inc") or file.endswith(".mac")):
+                    continue
 
-        for file_path in glob.glob(os.path.join(source_dir, "*.mac")):
-            # Copie chaque fichier vers le répertoire de destination
-            shutil.copy(file_path, destination_dir)
+                full_path = os.path.join(root, file)
+                extracted = os.path.relpath(full_path, source_dir)
+                sub_folder = os.path.dirname(extracted)
+
+                if sub_folder != "":
+                    os.makedirs(os.path.join(destination_dir, sub_folder), mode=0o755, exist_ok=True)
+                    shutil.copy(full_path, os.path.join(destination_dir, extracted))
+
+                if file in copied_at_root:
+                    print(f"Warning : {extracted} not copied at the root of {destination_dir}, {copied_at_root[file]} is already there")
+                    continue
+
+                shutil.copy(full_path, os.path.join(destination_dir, file))
+                copied_at_root[file] = extracted
 
     if os.path.exists(f"src/include/"):
         source_dir = "src/include/"
