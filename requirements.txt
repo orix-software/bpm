@@ -1,4 +1,4 @@
 toml==0.10.2
 requests==2.31.0
 ruamel.yaml
-mike=2.2.0
+mike==2.2.0
