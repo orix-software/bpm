@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.4"
+VERSION_BPM = "2026.4.5"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -1346,7 +1346,7 @@ def compile(name: str, arg_include: str, folder: str) -> None:
                 print(f"[INFO] {fichier} not built")
 
 
-def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str) -> int | None:
+def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str, exclude_main_asm: bool = False) -> int | None:
     """
     Generates a library file (.lib) for a binary by compiling all source files.
 
@@ -1358,6 +1358,8 @@ def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str) -> i
         name: Base name for the library file (without extension).
         arg_include: Space-separated string of C include directory paths.
         arg_include_asm: Space-separated string of assembly include directory paths.
+        exclude_main_asm: True to keep src/{name}.s out of the library (ROM : the main file is
+            assembled and linked on its own).
 
     Returns:
         int | None: Returns -1 if assembly fails, None on success.
@@ -1407,7 +1409,7 @@ def generate_lib_for_bin(name: str, arg_include: str, arg_include_asm: str) -> i
         if exclude_from_lib == False:
             assembly = False
             # Vérifier si le fichier a l'extension .md
-            if fichier != name + ".c":
+            if fichier != name + ".c" and not (exclude_main_asm and fichier == name + ".s"):
                 if fichier.endswith(".s") or fichier.endswith(".c") or fichier.endswith(".asm"):
                     if fichier.endswith(".s"):
                         assembly = True
@@ -1688,14 +1690,22 @@ def build(args: list[str]) -> int | None:
         if templatecode == "asm_rom_tpl":
 
             if os.path.exists(f"macros"):
+                # '.include "macros/xxx.mac"' : the root of the project is needed by the main file
+                # and by the other sources (they are assembled into the lib with arg_include_asm)
                 arg_include = arg_include + " ."
+                arg_include_asm = arg_include_asm + ". "
 
             home_directory = os.path.expanduser('~')
             path_orixsdk = f"{home_directory}/.bpm/plugins/asm_rom_tpl/{asm_rom_tpl_version}/orix-cart-master/cfg/rom.cfg"
             LD_FLAGS.append('-C')
             LD_FLAGS.append(path_orixsdk)
 
-        err = generate_lib_for_bin(name, arg_include, arg_include_asm)
+        # The lib is rebuilt from scratch : ar65 r keeps the modules of sources removed since the last build
+        if os.path.exists(name + ".lib"):
+            os.remove(name + ".lib")
+
+        # src/{name}.s is the main file of the ROM : it is not put into the lib, it is assembled below
+        err = generate_lib_for_bin(name, arg_include, arg_include_asm, exclude_main_asm=True)
 
         if err == -1:
             print("Error during lib generation")
@@ -1706,12 +1716,25 @@ def build(args: list[str]) -> int | None:
         print(f"Build : {file_to_compile_s}")
         cmd_cl65 = ['ca65']
         arg_cl65 = ['-ttelestrat', file_to_compile_s, "-o", bpm_tmp_folder + name + ".ld65", "--include-dir", "src/include"]
-        resultat = subprocess.run(cmd_cl65 + convert_str_to_array(arg_include) + arg_cl65, check=True, capture_output=False, text=True)
+        # Same include folders as the other sources (dependencies, orixsdk macros, root of the project)
+        resultat = subprocess.run(cmd_cl65 + convert_str_to_array(arg_include) + convert_str_to_array(arg_include_asm) + arg_cl65, check=True, capture_output=False, text=True)
 
 
         cmd_ld65 = ['ld65']
         if templatecode == "asm_rom_tpl":
-            arg_ld65 = [ bpm_tmp_folder + name + ".ld65", "-o", bpm_tmp_folder + name + ".rom", "orixlibs/orixsdk/usr/lib/orix-sdk.lib"]
+            # Main file first (it is at the start of the ROM), then the lib of the project (other sources),
+            # then the libs of the dependencies, then orix-sdk
+            arg_ld65_libs = []
+            if os.path.exists(name + ".lib"):
+                arg_ld65_libs.append(name + ".lib")
+            for dependency_lib in arg_ld_libs.split():
+                if os.path.exists(dependency_lib):
+                    arg_ld65_libs.append(dependency_lib)
+                elif not dependency_lib.startswith("orixlibs/orixsdk/"):
+                    # orixsdk : its lib is orixlibs/orixsdk/usr/lib/orix-sdk.lib, added below
+                    print(f"Warning : {dependency_lib} not found, the dependency is not linked")
+            arg_ld65_libs.append("orixlibs/orixsdk/usr/lib/orix-sdk.lib")
+            arg_ld65 = [ bpm_tmp_folder + name + ".ld65", "-o", bpm_tmp_folder + name + ".rom", "-m", bpm_tmp_folder + name + ".map"] + arg_ld65_libs
             resultat = subprocess.run(cmd_ld65 + LD_FLAGS + arg_ld65, check=True, capture_output=False, text=True)
 
         else:

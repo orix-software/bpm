@@ -130,7 +130,7 @@ jobs:
       - name: Prepare environment for project
         run: |
           mkdir ~/bin
-          cd bpm && pip install -r requirements.txt && cd ..
+          pip install -r bpm/requirements.txt
           # cp bpm/src/bpm ~/bin
           # chmod 755 ~/bin/bpm && export PATH=$PATH:~/bin
           ls -l && ls -l .. && ls -l ~/bin/ && mv cc65 ../ && mv orix-software ../ && mv orix-sdk ../ && mv md2hlp ../ && mv bpm ../
@@ -152,6 +152,8 @@ jobs:
             bpm  --force-update  -V
             echo Using bpm ...
             bpm --force-update plugins install orixsdk --replace-for-new-project
+            # orixlibs/ is not in git: download the dependencies of bpm.tml
+            bpm install
             bpm --force-update build
           else
             CC65_HOME=${GITHUB_WORKSPACE}/../cc65 make
