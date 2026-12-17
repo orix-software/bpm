@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.4.6
+
+### All commands
+
+Bugfix : bpm no longer fails when the folder of `oricutron_path` does not exist (ex : path of another computer in bpm.tml, with github actions). Submit is installed only if this folder exists.
+
+### bpm doc
+
+* the folder of `docsfolder` is created if it does not exist
+* the list of pages to add in mkdocs.yml is now read from `docsfolder`, not from `docs/`
+
 ## 2026.4.4
 
 ### bpm build

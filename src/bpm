@@ -16,7 +16,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.5"
+VERSION_BPM = "2026.4.6"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -1001,7 +1001,9 @@ def verify_installed() -> None:
             basename_oricutron_path = os.path.dirname(oricutron_path)
             submit_src = plugins_dir + "submit/bin/submit"
             dest_dir = os.path.join(basename_oricutron_path, "sdcard/BIN/")
-            if not os.path.exists(dest_dir + "submit"):
+            # oricutron_path can be a path of another computer (ex : bpm.tml used by github actions) :
+            # if the Oricutron folder does not exist here, there is nothing to install
+            if os.path.isdir(basename_oricutron_path) and not os.path.exists(dest_dir + "submit"):
                 os.makedirs(dest_dir, exist_ok=True)
                 shutil.copy(submit_src, dest_dir)
 
@@ -2972,6 +2974,9 @@ def build_doc(toml_file: str) -> int | None:
     else:
         print("Error missing package section in bpm.tml")
 
+    # The project may have no documentation folder yet
+    os.makedirs(docs_folder, exist_ok=True)
+
     if md2hlp_generate:
         if not os.path.exists("src/md2hlp.cfg"):
             home_directory = os.path.expanduser('~')
@@ -3016,7 +3021,7 @@ def build_doc(toml_file: str) -> int | None:
 
         nav_for_mkdocs_assembly = "    - Assembly Routines:\n"
         nav_for_mkdocs_C = "    - C Functions:\n"
-        for fichier in os.listdir("docs/"):
+        for fichier in os.listdir(docs_folder):
             print(fichier)
             if fichier.endswith(".md") and fichier != "index.md":
                 if fichier.startswith("_"):
