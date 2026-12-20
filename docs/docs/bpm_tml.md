@@ -25,6 +25,7 @@ The package section contains all project metadata and configuration parameters.
 | `enable_build` | boolean | No | `"True"` | Enable project building |
 | `lib` | boolean | No | `"True"` | Project contains library code |
 | `rom_compatible` | boolean | No | `"False"` | Project is ROM compatible |
+| `libfile` | string | No | name without `lib` + `.lib` | File name of the library (codetype = "lib") |
 | `rambank` | boolean | No | `"False"` | ROM loaded in a RAM bank (links with ram.cfg) |
 | `authors` | array | No | - | List of authors (email addresses) |
 | `license` | string | No | - | Project license (MIT, Apache-2.0, etc.) |
@@ -190,6 +191,18 @@ lib = "True"
 **Example:**
 ```toml
 rom_compatible = "False"
+```
+
+---
+
+#### `libfile`
+
+**Type:** string  
+**Default:** name of the package without `lib` at the end (`tarlib` : `tar.lib`)  
+**Description:** For a library (codetype = "lib"), name of the file delivered in `usr/share/<name>/<version>/`. Use a 8.3 name.  
+**Example:**
+```toml
+libfile = "tar.lib"
 ```
 
 ---

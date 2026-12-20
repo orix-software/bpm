@@ -19,7 +19,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.7"
+VERSION_BPM = "2026.4.8"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -176,13 +176,63 @@ def build_with_ca65(name: str, start_addr: int) -> int:
         return 1
     return 0
 
+def lib_file_name(package: dict) -> str:
+    """
+    Returns the name of the .lib file delivered by a library : the name of the package without "lib" at the end.
+
+    Args:
+        package: Section [package] of bpm.tml. The optional key libfile replaces the name.
+
+    Returns:
+        str: Name of the file.
+
+    Example:
+        >>> lib_file_name({"name": "tarlib"})
+        'tar.lib'
+    """
+    if package.get("libfile", "") != "":
+        return package["libfile"]
+    name = package["name"]
+    short_name = name[:-3].rstrip("-_") if name.endswith("lib") else name
+    return (short_name or name) + ".lib"
+
+
+def dependency_lib_path(name: str, version: str) -> str:
+    """
+    Returns the path of the .lib file of a dependency, in orixlibs/.
+
+    The libraries built before bpm 2026.4.8 only have the old name (tarlib.lib). The newer ones have
+    both : only one is returned, so the modules are not linked twice.
+
+    Args:
+        name: Name of the dependency.
+        version: Version of the dependency.
+
+    Returns:
+        str: Path of the file. Path with the old name if no file exists.
+    """
+    folder = f"orixlibs/{name}/usr/share/{name}/{version}"
+    package = {"name": name}
+    dependency_toml = f"orixlibs/{name}/etc/bpm/{name}/{version}/bpm.tml"
+    if os.path.exists(dependency_toml):
+        try:
+            # Only libfile is used : the name of the package can be different from the name of the folder
+            package["libfile"] = toml.load(dependency_toml).get("package", {}).get("libfile", "")
+        except toml.TomlDecodeError:
+            print(f"Warning : {dependency_toml} is not valid")
+    for file_name in (lib_file_name(package), lib_file_name({"name": name})):
+        if os.path.exists(f"{folder}/{file_name}"):
+            return f"{folder}/{file_name}"
+    return f"{folder}/{name}.lib"
+
+
 def get_dependency_lib() -> str:
     """
     Returns a string containing the dependency libraries to include during linking.
 
     Reads the project configuration file and constructs a space-separated string
     of library paths for all dependencies. Each library path follows the pattern:
-    orixlibs/{dependency_name}/usr/share/{name}/{version}/{name}.lib
+    orixlibs/{dependency_name}/usr/share/{name}/{version}/ (see dependency_lib_path for the name of the file)
 
     Returns:
         str: A space-separated string of library paths for all dependencies.
@@ -201,7 +251,7 @@ def get_dependency_lib() -> str:
             print(f"{len(dependencies)} Dependencies detected ...")
             for key, value in dependencies.items():
                 #arg_include_c = arg_include_c + f" orixlibs/{key}/usr/include/"
-                arg_ld_libs_str = arg_ld_libs_str + f"orixlibs/{key}/usr/share/{key}/{value}/{key}.lib "
+                arg_ld_libs_str = arg_ld_libs_str + dependency_lib_path(key, value) + " "
 
     return arg_ld_libs_str
 
@@ -1702,7 +1752,7 @@ def build(args: list[str]) -> int | None:
                 file_to_compile_c = repertoire + name + ".c"
                 #if os.path.exists(file_to_compile_c):
                 arg_include_c = arg_include_c + f" orixlibs/{key}/usr/include/"
-                arg_ld_libs = arg_ld_libs + f"orixlibs/{key}/usr/share/{key}/{value}/{key}.lib "
+                arg_ld_libs = arg_ld_libs + dependency_lib_path(key, value) + " "
                 #else:
                     # Assembly file
                     #arg_include = arg_include + "-I "
@@ -1797,7 +1847,11 @@ def build(args: list[str]) -> int | None:
                 elif not dependency_lib.startswith("orixlibs/orixsdk/"):
                     # orixsdk : its lib is orixlibs/orixsdk/usr/lib/orix-sdk.lib, added below
                     print(f"Warning : {dependency_lib} not found, the dependency is not linked")
-            arg_ld65_libs.append("orixlibs/orixsdk/usr/lib/orix-sdk.lib")
+            # Not installed by bpm. Most of the ROMs only use the macros of orix-sdk
+            if os.path.exists("orixlibs/orixsdk/usr/lib/orix-sdk.lib"):
+                arg_ld65_libs.append("orixlibs/orixsdk/usr/lib/orix-sdk.lib")
+            else:
+                print("Warning : orixlibs/orixsdk/usr/lib/orix-sdk.lib not found, orix-sdk is not linked")
             arg_ld65 = [ bpm_tmp_folder + name + ".ld65", "-o", bpm_tmp_folder + name + ".rom", "-m", bpm_tmp_folder + name + ".map"] + arg_ld65_libs
             resultat = subprocess.run(cmd_ld65 + LD_FLAGS + arg_ld65, check=True, capture_output=False, text=True)
 
@@ -2134,7 +2188,9 @@ def build(args: list[str]) -> int | None:
             os.makedirs(path_file_lib, mode=0o755, exist_ok=True)
 
         if os.path.exists(name + ".lib"):
-            shutil.copy(name + ".lib", f"{path_file_lib}/{name}.lib")
+            # Also with the old name (tarlib.lib), for bpm < 2026.4.8 and the paths in the makefiles
+            for file_name in {lib_file_name(data["package"]), name + ".lib"}:
+                shutil.copy(name + ".lib", f"{path_file_lib}/{file_name}")
             print("Build completed")
 
         else:

@@ -1,11 +1,20 @@
 # Changelog
 
+## 2026.4.8
+
+### bpm build
+
+* the file of a library no longer has `lib` at the end of its name : `tarlib` delivers `usr/share/tarlib/<version>/tar.lib`. The name of the package does not change. The new key `libfile` in bpm.tml sets another name
+* `tarlib.lib` is still delivered, for the older versions of bpm and the paths in the makefiles. It will be removed later
+* the dependencies are linked with the new name, or with the old one if it does not exist
+* a ROM (templatecode = "asm_rom_tpl") is linked without `orix-sdk.lib` if this file is not in orixlibs/ (ex : github actions), with a warning
+
 ## 2026.4.7
 
 ### bpm package, bpm publish
 
 * a `.orx` package (ustar tar file compressed with zx02) is built with the `.tgz` : it is installed by `apt` and `dpkg` on Orix
-* `bpm publish` sends it to the repository, in the folder of `orix_minimal_kernel_version`, and updates the list `Packages.zx2` read by `apt update`. `bpm unpublish` removes it. Libraries (codetype = "lib") are not concerned
+* `bpm publish` sends it to the repository, in the folder `<orix_minimal_kernel_version>/<name>/<version>/`, and updates the list `Packages.zx2` read by `apt update`. `bpm unpublish` removes it. Libraries (codetype = "lib") are not concerned
 * the zx02 tool is needed (https://github.com/dmsc/zx02). Without it, there is only a warning and the `.tgz` is still published
 * the publish key is no longer displayed
 * new environment variable `BPM_API_URL`, to test another server
