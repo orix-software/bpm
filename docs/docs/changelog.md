@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.4.9
+
+### bpm publish, bpm unpublish
+
+The libraries (codetype = "lib") are also published for `apt` (`tarlib.orx`). They need a valid `orix_minimal_kernel_version` in bpm.tml.
+
+### bpm package
+
+The files with a name which is not in 8.3 format are not added in the `.orx` package, with a warning : `dpkg` could not install the package. They are still in the `.tgz`.
+
 ## 2026.4.8
 
 ### bpm build
@@ -14,7 +24,7 @@
 ### bpm package, bpm publish
 
 * a `.orx` package (ustar tar file compressed with zx02) is built with the `.tgz` : it is installed by `apt` and `dpkg` on Orix
-* `bpm publish` sends it to the repository, in the folder `<orix_minimal_kernel_version>/<name>/<version>/`, and updates the list `Packages.zx2` read by `apt update`. `bpm unpublish` removes it. Libraries (codetype = "lib") are not concerned
+* `bpm publish` sends it to the repository, in the folder `<orix_minimal_kernel_version>/<cpu>/<name>/<version>/`, and updates the list `Packages.zx2` read by `apt update`. `bpm unpublish` removes it. Libraries (codetype = "lib") are not concerned
 * the zx02 tool is needed (https://github.com/dmsc/zx02). Without it, there is only a warning and the `.tgz` is still published
 * the publish key is no longer displayed
 * new environment variable `BPM_API_URL`, to test another server

@@ -19,7 +19,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.8"
+VERSION_BPM = "2026.4.9"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -1321,6 +1321,9 @@ def build_orx(source_dir: str, filename: str) -> bool:
     useless on the Oric. etc/ is the first folder, because dpkg reads etc/bpm/<name>/<version>/bpm.tml
     before it extracts the other files.
 
+    Orix only manages the names in 8.3 format : dpkg stops at the first file with a longer name. These
+    files are not added in the .orx (they are still in the .tgz).
+
     Args:
         source_dir: Folder to package.
         filename: Path of the .orx file.
@@ -1328,7 +1331,12 @@ def build_orx(source_dir: str, filename: str) -> bool:
     Returns:
         bool: True if the package is built.
     """
-    def clean(info: tarfile.TarInfo) -> tarfile.TarInfo:
+    def clean(info: tarfile.TarInfo) -> tarfile.TarInfo | None:
+        if not re.fullmatch(r"[^.]{1,8}(\.[^.]{1,3})?", os.path.basename(info.name)):
+            if info.isfile():
+                print(f"Warning : {info.name} is not in the .orx package, the name is not in 8.3 format")
+                return None
+            print(f"Warning : the name of the folder {info.name} is not in 8.3 format, the package may not be installed on Orix")
         info.uid = info.gid = 0
         info.uname = info.gname = ""
         info.mtime = int(info.mtime)
@@ -2806,9 +2814,6 @@ def publish_orx(filename: str, package: dict, repo: str, action: str, publish_ke
     Returns:
         int: 0 on success (or if zx02 is not installed), 1 on failure.
     """
-    if package["codetype"] == "lib":
-        return 0    # Libraries are for the developers, apt does not install them
-
     # Not an error : a project which does not install zx02 (github actions) still publishes its .tgz
     if shutil.which("zx02") is None:
         print("Warning : zx02 tool not found, the apt repo is not updated. Please install it: https://github.com/dmsc/zx02")
