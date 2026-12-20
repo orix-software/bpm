@@ -5,10 +5,13 @@ import toml
 import sys
 import requests
 import os
+import re
 import gzip
 import shutil
 from datetime import datetime
 import subprocess
+import tempfile
+import base64
 import platform
 import zipfile
 from io import BytesIO
@@ -16,7 +19,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.6"
+VERSION_BPM = "2026.4.7"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -248,15 +251,15 @@ def build_without_cl65_c_files(
     """
 
     if force_build == False:
-        generate = False
+        # The _2304 binary is the last file produced here : if it is missing or too old, a step was not done
+        last_output = bpm_tmp_folder + f'{binname_to_build}_2304'
 
-        if not os.path.exists (bpm_tmp_folder + f'{binname_to_build}_2048.o'):
+        generate = check_src_with_target_file(file_to_compile_c, last_output)
+
+        # The lib can be newer than the binary even if it was not modified by this build
+        # (ex : the previous build failed before linking this binary)
+        if os.path.exists(name + ".lib") and check_src_with_target_file(name + ".lib", last_output):
             generate = True
-            force_build == True
-
-        if force_build == False:
-            generate = check_src_with_target_file(file_to_compile_c,  bpm_tmp_folder + f'{binname_to_build}_2048.o')
-
 
         if generate == False:
             return
@@ -1215,6 +1218,9 @@ def build_package(source_dir: str, output_filename: str, name: str, version: str
             tar.add(item_path, arcname=item)
 
     # Build package opk
+    package_name_orx = output_filename.replace(".tgz", ".orx")
+    if os.path.exists(package_name_orx):
+        os.remove(package_name_orx)     # Never publish the one of a previous build
     package_name_opk = output_filename.replace(".tgz", ".opk")
     package_name_opk_tar = output_filename.replace(".tgz", ".tar")
     #  --format=ustar
@@ -1251,6 +1257,60 @@ def build_package(source_dir: str, output_filename: str, name: str, version: str
         print(e.stderr)
     except FileNotFoundError:
         print("error: zx02 tool not found. Please install it to build .opk packages: https://github.com/dmsc/zx02")
+
+    print("Building package orx ...")
+    if not build_orx(build_folder, package_name_orx):
+        print("Warning : the .orx package (used by apt) is not built")
+
+
+def build_orx(source_dir: str, filename: str) -> bool:
+    """
+    Builds the package installed by apt and dpkg on Orix : a tar file compressed with zx02.
+
+    The tar is in ustar format : the default format of Python (pax) adds a header before each file,
+    useless on the Oric. etc/ is the first folder, because dpkg reads etc/bpm/<name>/<version>/bpm.tml
+    before it extracts the other files.
+
+    Args:
+        source_dir: Folder to package.
+        filename: Path of the .orx file.
+
+    Returns:
+        bool: True if the package is built.
+    """
+    def clean(info: tarfile.TarInfo) -> tarfile.TarInfo:
+        info.uid = info.gid = 0
+        info.uname = info.gname = ""
+        info.mtime = int(info.mtime)
+        return info
+
+    with tempfile.TemporaryDirectory() as folder:
+        tar_name = os.path.join(folder, "package.tar")
+        with tarfile.open(tar_name, "w", format=tarfile.USTAR_FORMAT) as tar:
+            for item in sorted(os.listdir(source_dir), key=lambda item: (item != "etc", item)):
+                if item != "obj":       # Object files of the build
+                    tar.add(os.path.join(source_dir, item), arcname=item, filter=clean)
+        return compress_zx02(tar_name, filename)
+
+
+def compress_zx02(source: str, destination: str) -> bool:
+    """
+    Compresses a file with zx02, in the format read by Orix (offset of 255 max).
+
+    Returns:
+        bool: True if the file is compressed.
+    """
+    if os.path.exists(destination):
+        os.remove(destination)
+    try:
+        subprocess.run(["zx02", "-m", "255", source, destination], capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        print("error: zx02 tool not found. Please install it: https://github.com/dmsc/zx02")
+        return False
+    except subprocess.CalledProcessError as e:
+        print(f"error: zx02 failed (code {e.returncode}) : {e.stderr}")
+        return False
+    return True
 
 
 def lister_fichiers_s(repertoire: str) -> list[str]:
@@ -1698,7 +1758,9 @@ def build(args: list[str]) -> int | None:
                 arg_include_asm = arg_include_asm + ". "
 
             home_directory = os.path.expanduser('~')
-            path_orixsdk = f"{home_directory}/.bpm/plugins/asm_rom_tpl/{asm_rom_tpl_version}/orix-cart-master/cfg/rom.cfg"
+            # rambank = "True" : the bank is loaded in RAM, ram.cfg has a BSS segment for the variables
+            rom_cfg = "ram.cfg" if data.get("package", {}).get("rambank") == "True" else "rom.cfg"
+            path_orixsdk = f"{home_directory}/.bpm/plugins/asm_rom_tpl/{asm_rom_tpl_version}/orix-cart-master/cfg/{rom_cfg}"
             LD_FLAGS.append('-C')
             LD_FLAGS.append(path_orixsdk)
 
@@ -1797,6 +1859,10 @@ def build(args: list[str]) -> int | None:
     if codetype == "bin":
         if not os.path.exists(f"{build_folder}/bin/"):
             os.makedirs(f"{build_folder}/bin/", mode=0o755, exist_ok=True)
+
+        if orixsdk_version == "":
+            print("Error. 'orixsdk_version' is empty in bpm.tml. Set it to an installed version (see 'bpm plugins')")
+            return 1
 
         if not os.path.exists(reloc_bin_path):
             print("Error. Can not build without Orix sdk. Orix sdk not installed. orix sdk plugins is required to build binaries (see 'bpm plugins')")
@@ -2096,9 +2162,10 @@ def build(args: list[str]) -> int | None:
                 #print(file_to_compile_c)
                 if os.path.exists(file_to_compile_c):
                     try:
-                        build_without_cl65_c_files(arg_include + ' ' + arg_include_c, arg_include_asm, arg_ld_libs, file_to_compile_c, bpm_tmp_folder, name, generate_bin_files_section, name)
+                        # Intermediate files are named after the binary : they must not be shared between [[bin]] entries
+                        build_without_cl65_c_files(arg_include + ' ' + arg_include_c, arg_include_asm, arg_ld_libs, file_to_compile_c, bpm_tmp_folder, name, generate_bin_files_section, binname)
                         # Perform reloc_bin
-                        resultat = subprocess.run(["python3" , reloc_bin_path, "-o", bpm_tmp_folder + binname, '-2', bpm_tmp_folder + f'/{name}_2048', bpm_tmp_folder + f'/{name}_2304'], check=True, capture_output=False, text=True)
+                        resultat = subprocess.run(["python3" , reloc_bin_path, "-o", bpm_tmp_folder + binname, '-2', bpm_tmp_folder + f'{binname}_2048', bpm_tmp_folder + f'{binname}_2304'], check=True, capture_output=False, text=True)
 
                     except subprocess.CalledProcessError as e:
                         print(f"Command {e.cmd} returned with error code {e.returncode}. Output: {e.output} Error: {e.stderr}")
@@ -2660,6 +2727,96 @@ def manage_config(args: list[str]) -> int | None:
             print(f"{key}={value}")
 
 
+def api_url() -> str:
+    """Returns the url of the API. BPM_API_URL replaces it, to test another server."""
+    return os.getenv('BPM_API_URL', 'http://api.orix.oric.org/v1')
+
+
+def publish_orx(filename: str, package: dict, repo: str, action: str, publish_key: str) -> int:
+    """
+    Publishes (or unpublishes) the .orx package for apt, then updates the list Packages.zx2.
+
+    The API updates Packages and returns it. There is no zx02 on the server : the list is compressed
+    here, and sent with the SHA256 of the list which was compressed. If someone else has published
+    in the meantime, the API refuses it and returns the new list, which is compressed again.
+
+    Args:
+        filename: Path of the .orx file (not used to unpublish).
+        package: Section [package] of bpm.tml.
+        repo: alpha, official or personnal.
+        action: add or delete.
+        publish_key: Key of the API.
+
+    Returns:
+        int: 0 on success (or if zx02 is not installed), 1 on failure.
+    """
+    if package["codetype"] == "lib":
+        return 0    # Libraries are for the developers, apt does not install them
+
+    # Not an error : a project which does not install zx02 (github actions) still publishes its .tgz
+    if shutil.which("zx02") is None:
+        print("Warning : zx02 tool not found, the apt repo is not updated. Please install it: https://github.com/dmsc/zx02")
+        return 0
+
+    # The API stores the package in the folder of the oldest kernel which can run it
+    kernel = package.get("orix_minimal_kernel_version", "")
+    if not re.fullmatch(r"20[0-9]{2}\.[0-9]{1,2}", kernel):
+        print(f"Not published for apt : orix_minimal_kernel_version is missing or invalid in bpm.tml ('{kernel}')")
+        return 1
+
+    headers = {"X-Bpm-Key": publish_key}
+    params = {"cpu": package["cpu"], "kernel": kernel, "repo": repo}
+    files = None
+    if action == "add":
+        if not os.path.exists(filename):
+            print(f"Not published for apt : {filename} not found")
+            return 1
+        with open(filename, 'rb') as file:
+            files = {"file": (os.path.basename(filename), file.read())}
+
+    print(f"Updating the apt repo ({repo}, {package['cpu']}, kernel {kernel}) ...")
+    try:
+        response = requests.post(f"{api_url()}/orx", headers=headers, files=files, timeout=60, params={
+            **params, "action": action, "name": package["name"], "version": package["version"],
+            "description": package.get("description", "")})
+        try:
+            answer = response.json()
+        except ValueError:
+            answer = {}
+        if "message" not in answer:
+            print(f"Not published for apt : the API does not answer to /orx (code {response.status_code})")
+            return 1
+        print(answer["message"])
+        ret = 0 if response.status_code == 200 else 1
+
+        # The list is also in the answer if the package is already published (or deleted) : if the
+        # previous publish was interrupted before the end, Packages.zx2 is now updated
+        for _ in range(10):
+            if "packages" not in answer:
+                return 1
+            packages = base64.b64decode(answer["packages"])
+            if packages == b"":
+                packages = b"\n" * 8     # zx02 crashes with an empty file, or only some bytes
+            with tempfile.TemporaryDirectory() as folder:
+                source = os.path.join(folder, "Packages")
+                with open(source, 'wb') as file:
+                    file.write(packages)
+                if not compress_zx02(source, source + ".zx2"):
+                    return 1
+                with open(source + ".zx2", 'rb') as file:
+                    files = {"file": ("Packages.zx2", file.read())}
+            response = requests.post(f"{api_url()}/orxindex", headers=headers, files=files, timeout=60,
+                                     params={**params, "sha256": answer["sha256"]})
+            answer = response.json()
+            if response.status_code != 409:
+                print(answer.get("message"))
+                return ret if response.status_code == 200 else 1
+        print("error: the list changes all the time, publish again")
+    except (requests.RequestException, ValueError) as e:
+        print(f"error: {e}")
+    return 1
+
+
 def publish(filename: str, args: list[str], mode: str) -> int:
     """
     Publishes or unpublishes a package to/from the Orix repository.
@@ -2738,8 +2895,7 @@ def publish(filename: str, args: list[str], mode: str) -> int:
     if mode == "publish":
         encoded_description = urllib.parse.quote(description)
         print(f"Publishing {name} version {version} to {repo} repo...")
-        url = f"http://api.orix.oric.org/v1/libtgz?cpu={cpu}&repo={repo}&version={version}&name={name}&codetype={codetype}&action={action}&description={encoded_description}&documentation={documentation}&key=" + publish_key
-        print(url)
+        url = f"{api_url()}/libtgz?cpu={cpu}&repo={repo}&version={version}&name={name}&codetype={codetype}&action={action}&description={encoded_description}&documentation={documentation}&key=" + publish_key
         with open(filename, 'rb') as fichier:
             fichiers = {filename: fichier}  # Préparer le fichier pour l'envoi
 
@@ -2749,25 +2905,32 @@ def publish(filename: str, args: list[str], mode: str) -> int:
             # Vérifier si la requête a réussi
             if response.status_code == 200:
                 print("Success!")
-                return 0
+                ret = 0
             else:
                 print(f"Failed. Error code : {response.status_code}")
                 print(f"API response: {response.text}")
-                return 1
+                ret = 1
+        # Also when the tgz is already published (409) : the .orx may be missing
+        if response.status_code in (200, 409):
+            ret |= publish_orx(filename.replace(".tgz", ".orx"), conf["package"], repo, action, publish_key)
+        return ret
 
     if mode == "unpublish":
         # Effectuer la requête POST
-        url = f"http://api.orix.oric.org/v1/libtgz?cpu={cpu}&repo={repo}&version={version}&name={name}&action={action}&codetype={codetype}&key=" + publish_key
+        url = f"{api_url()}/libtgz?cpu={cpu}&repo={repo}&version={version}&name={name}&action={action}&codetype={codetype}&key=" + publish_key
         response = requests.post(url)
         print(response.content)
         # Vérifier si la requête a réussi
         if response.status_code == 200:
             print("Success!")
-            return 0
+            ret = 0
         else:
             print(f"Failed. Error code : {response.status_code}")
             print(f"API response: {response.text}")
-            return 1
+            ret = 1
+        if response.status_code in (200, 404):
+            ret |= publish_orx("", conf["package"], repo, action, publish_key)
+        return ret
 
 def install_tpl_from_github(plugin_name: str, replace_for_next_version: int) -> int | None:
     """
@@ -2848,6 +3011,12 @@ def install_tpl_from_github(plugin_name: str, replace_for_next_version: int) -> 
             return 1
     else:
         print(f"Already installed : {plugin_name}")
+        main_config_path = os.path.expanduser("~/.bpm/bpm")
+        property_name = plugins_main_property_name[plugin_name]
+        if replace_for_next_version == 1:
+            modify_local_toml_key(main_config_path, plugin_version, 'main', property_name)
+        elif read_main_config_file().get("main", {}).get(property_name, "") == "":
+            print(f"Warning : '{property_name}' is empty in ~/.bpm/bpm, use 'bpm plugins install {plugin_name} --replace-for-new-project' to set it for the next projects")
 
 
 def install_md2hlp() -> None:

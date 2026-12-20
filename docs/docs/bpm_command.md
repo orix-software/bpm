@@ -332,6 +332,8 @@ bpm publish
 bpm publish --alpha
 ```
 
+A binary or a ROM is also published for `apt` on Orix (`.orx` package). It needs the zx02 tool, and a valid `orix_minimal_kernel_version` in bpm.tml : `apt` only proposes the package to the computers which have this kernel, or a newer one.
+
 **Note:** Requires `BPM_PUBLISH_KEY` environment variable to be set. To get a publish key, send an email to jede[at]oric[dot]org.
 
 ---

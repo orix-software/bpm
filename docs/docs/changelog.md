@@ -1,6 +1,28 @@
 # Changelog
 
+## 2026.4.7
+
+### bpm package, bpm publish
+
+* a `.orx` package (ustar tar file compressed with zx02) is built with the `.tgz` : it is installed by `apt` and `dpkg` on Orix
+* `bpm publish` sends it to the repository, in the folder of `orix_minimal_kernel_version`, and updates the list `Packages.zx2` read by `apt update`. `bpm unpublish` removes it. Libraries (codetype = "lib") are not concerned
+* the zx02 tool is needed (https://github.com/dmsc/zx02). Without it, there is only a warning and the `.tgz` is still published
+* the publish key is no longer displayed
+* new environment variable `BPM_API_URL`, to test another server
+
+### bpm build
+
+An empty `orixsdk_version` in bpm.tml now displays an error.
+
+### bpm plugins install
+
+When the plugin is already installed, `--replace-for-new-project` now updates the main config, and there is a warning if the version for the next projects is empty.
+
 ## 2026.4.6
+
+### bpm build
+
+New key `rambank` in bpm.tml : with `rambank = "True"`, a ROM (templatecode = "asm_rom_tpl") is linked with ram.cfg instead of rom.cfg. It is needed when a lib has variables in the BSS segment (`Missing memory area assignment for segment 'BSS'`).
 
 ### All commands
 

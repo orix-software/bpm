@@ -25,6 +25,7 @@ The package section contains all project metadata and configuration parameters.
 | `enable_build` | boolean | No | `"True"` | Enable project building |
 | `lib` | boolean | No | `"True"` | Project contains library code |
 | `rom_compatible` | boolean | No | `"False"` | Project is ROM compatible |
+| `rambank` | boolean | No | `"False"` | ROM loaded in a RAM bank (links with ram.cfg) |
 | `authors` | array | No | - | List of authors (email addresses) |
 | `license` | string | No | - | Project license (MIT, Apache-2.0, etc.) |
 | `edition` | string | No | - | Edition/year |
@@ -189,6 +190,18 @@ lib = "True"
 **Example:**
 ```toml
 rom_compatible = "False"
+```
+
+---
+
+#### `rambank`
+
+**Type:** boolean  
+**Default:** `"False"`  
+**Description:** For a ROM (templatecode = "asm_rom_tpl") loaded in a RAM bank. It is linked with ram.cfg instead of rom.cfg : variables can be stored in the bank (segments DATA and BSS).  
+**Example:**
+```toml
+rambank = "True"
 ```
 
 ---
