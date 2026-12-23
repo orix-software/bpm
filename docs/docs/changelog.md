@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.4.12
+
+### bpm publish
+
+* `enable_publish = "False"` in bpm.tml now stops the command : the message was displayed, but the package was built and published anyway. `bpm unpublish` still works
+
 ## 2026.4.11
 
 ### bpm package, bpm publish

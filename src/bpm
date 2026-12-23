@@ -19,7 +19,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.11"
+VERSION_BPM = "2026.4.12"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -3972,6 +3972,7 @@ def verify_tml(display_error: bool = True) -> dict | None:
 def main():
 
     enable_build = True
+    enable_publish = True
     verify_installed()
 
     if len(sys.argv) == 1:
@@ -4143,8 +4144,10 @@ def main():
         if not os.path.exists(toml_file):
             print("This project is not initialized (Missing bpm.tml)")
             return 1
-        if enable_publish == 'False':
+        # str : the value is a string in bpm.tml ("False"), but false (boolean) is also valid in a .toml file
+        if str(enable_publish).lower() == 'false':
             print("publish is disabled for this project (enable_publish = False)")
+            return 1
 
         tgz_to_upload = ""
         if len(sys.argv) == 4:

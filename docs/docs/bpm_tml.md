@@ -151,7 +151,7 @@ mike_management = "False"
 
 **Type:** boolean  
 **Default:** `"True"`  
-**Description:** Enable package publishing to the repository. Set to `False` to prevent accidental publishing.  
+**Description:** Enable package publishing to the repository. Set to `"False"` to prevent accidental publishing : `bpm publish` stops before the build. `bpm unpublish` still works.  
 **Example:**
 ```toml
 enable_publish = "True"
