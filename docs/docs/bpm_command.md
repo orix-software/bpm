@@ -109,7 +109,8 @@ In github, configure github pages, in order to use "gh-pages" branch
 
 ## md2hlp plugin
 
-All docs/{name}.md will be generated into .hlp (for man orix command) and inserted in "build/usr/share/man/".
+All docs/{name}.md and docs/{version}/{name}.md will be generated into .hlp (for man orix command) and inserted in "build/usr/share/man/".
+If a page is in both folders, the one of the version is used. index.md and the pages without text (only titles) are skipped.
 md2hlp.cfg into project will be modifyed in order to modify title of .hlp (part Heading1, property : Head)
 
 ## generatedoc plugin
@@ -332,7 +333,7 @@ bpm publish
 bpm publish --alpha
 ```
 
-A binary or a ROM is also published for `apt` on Orix (`.orx` package). It needs the zx02 tool, and a valid `orix_minimal_kernel_version` in bpm.tml : `apt` only proposes the package to the computers which have this kernel, or a newer one.
+The package (binary, ROM or library) is also published for `apt` on Orix (`.orx` package). It needs the zx02 tool, and a valid `orix_minimal_kernel_version` in bpm.tml : `apt` only proposes the package to the computers which have this kernel, or a newer one.
 
 **Note:** Requires `BPM_PUBLISH_KEY` environment variable to be set. To get a publish key, send an email to jede[at]oric[dot]org.
 

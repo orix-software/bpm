@@ -1,5 +1,23 @@
 # Changelog
 
+## Next version
+
+### bpm build, bpm package
+
+* the file of a library is delivered in `usr/lib/<lib>/<lib>.lib`, without `lib` at the end of the name : `curllib` delivers `usr/lib/curl/curl.lib`. It is no longer in `usr/share/<name>/<version>/`
+* the old name (`curllib.lib`) is no longer delivered
+* the libraries are still found in the packages built with an older bpm. But an older bpm does not find the ones built with this version
+* there is no version in this path : `bpm install` and `bpm add` replace the library already in `orixlibs/`
+
+### bpm doc
+
+* the pages generated from the source files are always written in the folder of the version (`<docsfolder>/<version>/`). If this folder already existed, they were written in `docsfolder`. With `mike_management = "True"`, they are still written in `docsfolder`
+* the `.hlp` files are built after the generation of the pages, from `docsfolder` (pages written by hand) and from the folder of the version. If a page is in both folders, the one of the version is used
+* a page without text (only titles) is no longer converted to `.hlp`, and no page is created for a source file without documentation
+* the list of pages to add in mkdocs.yml contains the folder of the version
+* if the version of generatedoc set in bpm.tml is not installed, there is a warning instead of an error, and the `.hlp` files are still built
+* `docsfolder` without a `/` at the end works
+
 ## 2026.4.9
 
 ### bpm publish, bpm unpublish

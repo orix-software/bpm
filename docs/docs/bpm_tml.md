@@ -199,7 +199,7 @@ rom_compatible = "False"
 
 **Type:** string  
 **Default:** name of the package without `lib` at the end (`tarlib` : `tar.lib`)  
-**Description:** For a library (codetype = "lib"), name of the file delivered in `usr/share/<name>/<version>/`. Use a 8.3 name.  
+**Description:** For a library (codetype = "lib"), name of the file delivered in `usr/lib/<file name without .lib>/`. Use a 8.3 name.  
 **Example:**
 ```toml
 libfile = "tar.lib"

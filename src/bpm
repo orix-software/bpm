@@ -19,7 +19,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.9"
+VERSION_BPM = "2026.4.10"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -197,19 +197,37 @@ def lib_file_name(package: dict) -> str:
     return (short_name or name) + ".lib"
 
 
+def lib_folder(package: dict) -> str:
+    """
+    Returns the folder of the .lib file in a package : usr/lib/<name of the file without .lib>.
+
+    Args:
+        package: Section [package] of bpm.tml.
+
+    Returns:
+        str: Path of the folder, relative to the root of the package.
+
+    Example:
+        >>> lib_folder({"name": "tarlib"})
+        'usr/lib/tar'
+    """
+    return "usr/lib/" + os.path.splitext(lib_file_name(package))[0]
+
+
 def dependency_lib_path(name: str, version: str) -> str:
     """
     Returns the path of the .lib file of a dependency, in orixlibs/.
 
-    The libraries built before bpm 2026.4.8 only have the old name (tarlib.lib). The newer ones have
-    both : only one is returned, so the modules are not linked twice.
+    The library is usr/lib/tar/tar.lib. The packages built with an older bpm have it in
+    usr/share/tarlib/<version>/, with the name tar.lib or tarlib.lib (or both). Only one path is
+    returned, so the modules are not linked twice.
 
     Args:
         name: Name of the dependency.
         version: Version of the dependency.
 
     Returns:
-        str: Path of the file. Path with the old name if no file exists.
+        str: Path of the file. Path in usr/lib/ if no file exists.
     """
     folder = f"orixlibs/{name}/usr/share/{name}/{version}"
     package = {"name": name}
@@ -220,10 +238,12 @@ def dependency_lib_path(name: str, version: str) -> str:
             package["libfile"] = toml.load(dependency_toml).get("package", {}).get("libfile", "")
         except toml.TomlDecodeError:
             print(f"Warning : {dependency_toml} is not valid")
-    for file_name in (lib_file_name(package), lib_file_name({"name": name})):
-        if os.path.exists(f"{folder}/{file_name}"):
-            return f"{folder}/{file_name}"
-    return f"{folder}/{name}.lib"
+    new_path = f"orixlibs/{name}/{lib_folder(package)}/{lib_file_name(package)}"
+    old_names = (lib_file_name(package), lib_file_name({"name": name}), f"{name}.lib")
+    for path in [new_path] + [f"{folder}/{file_name}" for file_name in old_names]:
+        if os.path.exists(path):
+            return path
+    return new_path
 
 
 def get_dependency_lib() -> str:
@@ -232,7 +252,7 @@ def get_dependency_lib() -> str:
 
     Reads the project configuration file and constructs a space-separated string
     of library paths for all dependencies. Each library path follows the pattern:
-    orixlibs/{dependency_name}/usr/share/{name}/{version}/ (see dependency_lib_path for the name of the file)
+    orixlibs/{dependency_name}/usr/lib/{lib}/{lib}.lib (see dependency_lib_path)
 
     Returns:
         str: A space-separated string of library paths for all dependencies.
@@ -240,7 +260,7 @@ def get_dependency_lib() -> str:
 
     Example:
         >>> libs = get_dependency_lib()
-        # Returns "orixlibs/dep1/usr/share/dep1/1.0/dep1.lib orixlibs/dep2/usr/share/dep2/2.0/dep2.lib "
+        # Returns "orixlibs/dep1/usr/lib/dep1/dep1.lib orixlibs/dep2/usr/lib/dep2/dep2.lib "
     """
 
     data = read_local_config_file()
@@ -441,6 +461,8 @@ def decompress_and_extract(filename: str, dependency_name: str) -> None:
                 f_out.writelines(f_in)
         os.remove(filename)
         os.makedirs('orixlibs/' + dependency_name, exist_ok=True)
+        # There is no version in usr/lib/ : do not keep the library of another version
+        shutil.rmtree(f"orixlibs/{dependency_name}/usr/lib", ignore_errors=True)
         # Extraction du fichier .tar
         with tarfile.open(filename[:-4] + ".tar", 'r') as tar:
             tar.extractall(path='orixlibs/'+ dependency_name)  # Extrait dans le répertoire orixlibs
@@ -2191,14 +2213,16 @@ def build(args: list[str]) -> int | None:
             # if dynamic_lib_name_module != "":
             #     resultat = subprocess.run(["python3" , reloc_bin_path, "--verbose",  "-o", f"{build_folder}/usr/share/{name}/{version}/" + dynamic_lib_name_module, '-2' ,f"bpmtmp/" + name + "_2048.so", f"bpmtmp/" + name + "_2304.so"], check=True, capture_output=False, text=True)
 
-        path_file_lib = f"{build_folder}/usr/share/{name}/{version}"
-        if not os.path.exists(path_file_lib):
-            os.makedirs(path_file_lib, mode=0o755, exist_ok=True)
-
         if os.path.exists(name + ".lib"):
-            # Also with the old name (tarlib.lib), for bpm < 2026.4.8 and the paths in the makefiles
-            for file_name in {lib_file_name(data["package"]), name + ".lib"}:
-                shutil.copy(name + ".lib", f"{path_file_lib}/{file_name}")
+            lib_file = lib_file_name(data["package"])
+            path_file_lib = f"{build_folder}/{lib_folder(data['package'])}"
+            os.makedirs(path_file_lib, mode=0o755, exist_ok=True)
+            shutil.copy(name + ".lib", f"{path_file_lib}/{lib_file}")
+
+            # Before, the library was in usr/share/<name>/<version>/ : a previous build must not put it in the package
+            for old_name in {lib_file, name + ".lib"}:
+                for old_file in glob.glob(f"{build_folder}/usr/share/{name}/*/{old_name}"):
+                    os.remove(old_file)
             print("Build completed")
 
         else:
@@ -3117,6 +3141,76 @@ def install_md2hlp() -> None:
     else:
         print("Download error. Error code :", response.status_code)
 
+def page_has_text(page: str) -> bool:
+    """
+    Checks if a Markdown page contains something else than titles and separators.
+
+    generatedoc creates a page for each source file, even if nothing is documented in it.
+
+    Args:
+        page: Path to the Markdown file.
+
+    Returns:
+        bool: True if there is some text in the page, False otherwise.
+    """
+    with open(page, encoding='utf-8', errors='replace') as file:
+        for line in file:
+            line = line.strip()
+            if line != "" and line != "---" and not line.startswith("#"):
+                return True
+    return False
+
+
+def generate_page(command: str, source: str, page: str) -> None:
+    """
+    Generates the Markdown page of a source file with generatedoc, if the source is newer than the page.
+
+    Args:
+        command: Path to the generatedoc script.
+        source: Path to the source file (.s or .mac).
+        page: Path to the Markdown file to create.
+    """
+    if not check_src_with_target_file(source, page) or os.path.getsize(source) == 0:
+        return
+
+    new_page = not os.path.exists(page)
+    print(f"[generatedoc] Generating doc for {source} to {page}")
+    subprocess.run(['python3', command, source, page], check=True, capture_output=True, text=True)
+
+    # Nothing is documented in this source : do not add an empty page
+    if new_page and os.path.exists(page) and not page_has_text(page):
+        os.remove(page)
+
+
+def generate_hlp(command: str, docs_folder: str, pages_folder: str) -> None:
+    """
+    Converts the Markdown pages to .hlp files (man command of Orix) in build/usr/share/man/.
+
+    The pages written by hand are in docs_folder, the generated ones in pages_folder (folder of the
+    version). If a page is in both folders, the one of the version is used. index.md and the pages
+    without text are skipped.
+
+    Args:
+        command: Path to the md2hlp script.
+        docs_folder: Documentation folder of the project.
+        pages_folder: Folder of the generated pages (docs_folder itself with mike).
+    """
+    pages = {}
+    for folder in (docs_folder, pages_folder):
+        if not os.path.isdir(folder):
+            continue
+        for fichier in sorted(os.listdir(folder)):
+            page = os.path.join(folder, fichier)
+            if fichier.endswith(".md") and fichier != "index.md" and page_has_text(page):
+                pages[fichier] = page
+
+    for fichier, page in pages.items():
+        hlp = f"{build_folder}/usr/share/man/{fichier.replace('.md', '.hlp')}"
+        if check_src_with_target_file(page, hlp):
+            print(f"[md2hlp] Generating {page} to {hlp}")
+            subprocess.run(['python3', command, '--config', f'{docs_folder}/md2hlp.cfg', '--file', page, "--output", hlp], check=True, capture_output=False, text=True)
+
+
 def build_doc(toml_file: str) -> int | None:
     """
     Builds documentation for the project from Markdown files.
@@ -3207,6 +3301,16 @@ def build_doc(toml_file: str) -> int | None:
     # The project may have no documentation folder yet
     os.makedirs(docs_folder, exist_ok=True)
 
+    # The generated pages are in the folder of the version. With mike, there is no such folder : mike
+    # keeps the versions itself
+    pages_folder = docs_folder
+    if mike_management == False:
+        pages_folder = os.path.join(docs_folder, version)
+
+    if generatedoc_generate and not os.path.exists(os.path.expanduser(f"~/.bpm/plugins/generatedoc/{default_generatedoc_version}/generatedoc-main/src/ca65todoc.py")):
+        print(f"[WARNING] generatedoc \"{default_generatedoc_version}\" (default_generatedoc_version in bpm.tml) is not installed : the pages are not generated from the source files")
+        generatedoc_generate = False
+
     if md2hlp_generate:
         if not os.path.exists("src/md2hlp.cfg"):
             home_directory = os.path.expanduser('~')
@@ -3218,16 +3322,6 @@ def build_doc(toml_file: str) -> int | None:
 
         home_directory = os.path.expanduser('~')
         md2hlp_cmd = home_directory + "/.bpm/md2hlp/md2hlp-master/src/md2hlp.py3"
-
-        for fichier in os.listdir(f"{docs_folder}"):
-            # Vérifier si le fichier a l'extension .md
-            generate = False
-            if fichier.endswith(".md") and fichier != "index.md":
-                my_file = fichier.replace('.md', ".hlp")
-                generate = check_src_with_target_file(f"{docs_folder}/{fichier}", f"{build_folder}/usr/share/man/{my_file}")
-                if generate == True and os.path.getsize(f"{docs_folder}{fichier}") != 0:
-                    print(f"[md2hlp] Generating {fichier} to {build_folder}/usr/share/man/{my_file}")
-                    resultat = subprocess.run(['python3', md2hlp_cmd, '--config', f'{docs_folder}/md2hlp.cfg',  '--file', f"{docs_folder}/{fichier}", "--output", f"{build_folder}/usr/share/man/{my_file}"] , check=True, capture_output=False, text=True)
 
     if generatedoc_generate:
         # if not os.path.exists("src/md2hlp.cfg"):
@@ -3243,60 +3337,38 @@ def build_doc(toml_file: str) -> int | None:
         generatedoc_cmd_c = home_directory + f"/.bpm/plugins/generatedoc/{default_generatedoc_version}/generatedoc-main/src/ca65todoc_c_proto.py"
         generatedoc_cmd_macro = home_directory + f"/.bpm/plugins/generatedoc/{default_generatedoc_version}/generatedoc-main/src/ca65macro_to_doc.py"
 
-        path_version = ''
-        if mike_management == False:
-            if not os.path.exists(f"{docs_folder}/{version}/"):
-                os.makedirs(f"{docs_folder}/{version}/")
-                path_version = version
-
-        nav_for_mkdocs_assembly = "    - Assembly Routines:\n"
-        nav_for_mkdocs_C = "    - C Functions:\n"
-        for fichier in os.listdir(docs_folder):
-            print(fichier)
-            if fichier.endswith(".md") and fichier != "index.md":
-                if fichier.startswith("_"):
-                    nav_for_mkdocs_C = nav_for_mkdocs_C + f"        - {fichier}: {fichier}\n"
-                else:
-                    nav_for_mkdocs_assembly = nav_for_mkdocs_assembly + f"        - {fichier}: {fichier}\n"
-
+        os.makedirs(pages_folder, exist_ok=True)
 
         for dossier_actuel, sous_dossiers, fichiers in os.walk("src/include/"):
             for fichier in fichiers:
                 if fichier.endswith(".mac"):
                     chemin_complet = os.path.join(dossier_actuel, fichier)
-                    print(print(f"Processing {chemin_complet}"))
-                    generate = False
-                    outputfile = fichier.replace('.mac', "_macro.md")
-                    generate = check_src_with_target_file(chemin_complet, f"{docs_folder}/{path_version}/{outputfile}")
-                    if generate == True and os.path.getsize(f"{chemin_complet}") != 0:
-
-                        print(f"[ca65macro_to_doc] Generating doc for {chemin_complet} to {docs_folder}/{outputfile}")
-                        #ca65todoc_c_proto.py
-                        if fichier.endswith('.mac'):
-                            resultat = subprocess.run(['python3', generatedoc_cmd_macro, chemin_complet, f"{docs_folder}/{outputfile}"], check=True, capture_output=True, text=True)
-
-
+                    generate_page(generatedoc_cmd_macro, chemin_complet, os.path.join(pages_folder, fichier.replace('.mac', "_macro.md")))
 
         for fichier in os.listdir("src"):
-            # Vérifier si le fichier a l'extension .md
-            generate = False
-
             if fichier.endswith(".s"):
-                my_file = fichier.replace('.s', ".md")
+                generatedoc_cmd = generatedoc_cmd_c if fichier.startswith('_') else generatedoc_cmd_assembly
+                generate_page(generatedoc_cmd, f"src/{fichier}", os.path.join(pages_folder, fichier.replace('.s', ".md")))
 
-                generate = check_src_with_target_file(f"src/{fichier}", f"{docs_folder}/{path_version}/{my_file}")
-                if generate == True and os.path.getsize(f"src/{fichier}") != 0:
-                    print(f"[ca65tomd] Generating doc for src/{fichier} to {docs_folder}/{path_version}/{my_file}")
-                    #ca65todoc_c_proto.py
-
-                    if fichier.startswith('_'):
-                        resultat = subprocess.run(['python3', generatedoc_cmd_c, f"src/{fichier}", f"{docs_folder}/{path_version}/{my_file}"], check=True, capture_output=True, text=True)
-                    else:
-                        resultat = subprocess.run(['python3', generatedoc_cmd_assembly, f"src/{fichier}", f"{docs_folder}/{path_version}/{my_file}"], check=True, capture_output=True, text=True)
+        nav_for_mkdocs_assembly = "    - Assembly Routines:\n"
+        nav_for_mkdocs_C = "    - C Functions:\n"
+        for fichier in sorted(os.listdir(pages_folder)):
+            if fichier.endswith(".md") and fichier != "index.md":
+                page = os.path.relpath(os.path.join(pages_folder, fichier), docs_folder)
+                if fichier.startswith("_"):
+                    nav_for_mkdocs_C = nav_for_mkdocs_C + f"        - {fichier}: {page}\n"
+                else:
+                    nav_for_mkdocs_assembly = nav_for_mkdocs_assembly + f"        - {fichier}: {page}\n"
 
         print("Add this into nav section in mkdocs.yml :")
         print(nav_for_mkdocs_assembly)
         print(nav_for_mkdocs_C)
+
+    # After generatedoc : the .hlp files are built from the pages which have just been generated
+    if md2hlp_generate:
+        generate_hlp(md2hlp_cmd, docs_folder, pages_folder)
+
+    if generatedoc_generate:
         # web_doc_command
         if web_doc_command != "":
             # docs_folder
