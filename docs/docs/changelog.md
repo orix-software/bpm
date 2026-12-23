@@ -1,6 +1,12 @@
 # Changelog
 
-## Next version
+## 2026.4.11
+
+### bpm package, bpm publish
+
+* the `.opk` package (and its `.tar` file) is no longer built : it is replaced by the `.orx` package, installed by `apt` and `dpkg` on Orix
+
+## 2026.4.10
 
 ### bpm build, bpm package
 

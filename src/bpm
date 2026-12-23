@@ -19,7 +19,7 @@ import shutil
 import glob
 import urllib.parse
 
-VERSION_BPM = "2026.4.10"
+VERSION_BPM = "2026.4.11"
 
 build_folder = "build"
 docs_folder = "docs"
@@ -829,7 +829,7 @@ def init_toml(args: list[str]) -> int | None:
         """Crée un fichier TOML avec des valeurs par défaut."""
         version = str(current_year) + "." + str(current_trimester)
         content = "[package]\nname = \"" + last_directory  + "\"\nversion = \"" + version + "\"\nauthors = [ \"nobody@nobody.fr\" ]\nlicense = \"MIT OR Apache-2.0\"\nedition = \"2018\"\ncpu = \"6502\"\n"
-        content = content + f"readme = \"\"\nrepository = \"\"\ndocumentation = \"\"\ndescription = \"\"\nhomepage = \"\"\nbuildfolder = \"build\"\npackagetype = \"tgz,opk\"\ncodetype = \"{codetype}\"\ntemplatecode = \"{code_template}\"\npathsrc = \"src\"\n"
+        content = content + f"readme = \"\"\nrepository = \"\"\ndocumentation = \"\"\ndescription = \"\"\nhomepage = \"\"\nbuildfolder = \"build\"\npackagetype = \"tgz,orx\"\ncodetype = \"{codetype}\"\ntemplatecode = \"{code_template}\"\npathsrc = \"src\"\n"
         content = content + f"oricutron_replace_autoboot_run = \"{oricutron_replace_autoboot_run_for_project}\"\n"
         content = content + f"asm_bin_tpl_version = \"{default_asm_bin_tpl_version}\"\n"
         content = content + f"asm_rom_tpl_version = \"{default_asm_rom_tpl_version}\"\n"
@@ -1180,11 +1180,11 @@ def search_lib(search_word: str) -> int:
 
 def build_package(source_dir: str, output_filename: str, name: str, version: str) -> int | None:
     """
-    Builds a complete Orix package (.tgz and .opk) from the project files.
+    Builds a complete Orix package (.tgz and .orx) from the project files.
 
     Creates the package structure with all necessary files (binaries, libraries,
     includes, documentation, etc.) and generates both a compressed tar.gz archive
-    and an .opk package using zx02 compression. The package can be published to
+    and an .orx package (installed by apt and dpkg on Orix) using zx02 compression. The package can be published to
     the Orix repository.
 
     Args:
@@ -1198,7 +1198,7 @@ def build_package(source_dir: str, output_filename: str, name: str, version: str
 
     Example:
         >>> build_package('build', 'myapp-1.0', 'myapp', '1.0')
-        # Builds myapp-1.0.tgz and myapp-1.0.opk packages
+        # Builds myapp-1.0.tgz and myapp-1.0.orx packages
     """
     if not os.path.exists(toml_file):
         print("This project is not initialized (Missing bpm.tml)")
@@ -1289,46 +1289,14 @@ def build_package(source_dir: str, output_filename: str, name: str, version: str
             # Ajoute chaque fichier ou sous-répertoire sans inclure le répertoire racine `build`
             tar.add(item_path, arcname=item)
 
-    # Build package opk
+    # Build package orx
     package_name_orx = output_filename.replace(".tgz", ".orx")
     if os.path.exists(package_name_orx):
         os.remove(package_name_orx)     # Never publish the one of a previous build
-    package_name_opk = output_filename.replace(".tgz", ".opk")
-    package_name_opk_tar = output_filename.replace(".tgz", ".tar")
-    #  --format=ustar
-    with tarfile.open(package_name_opk_tar, "w") as tar:
-        for item in os.listdir(f"{build_folder}"):
-            item_path = os.path.join(f"{build_folder}", item)
-            # Ajoute chaque fichier ou sous-répertoire sans inclure le répertoire racine `build`
-            tar.add(item_path, arcname=item)
-
-
-    # Format should be :
-    # OK : Magic token
-    # 0 : version 0 (means offset for zx02 max 256 bytes)
-    # 4 bytes : cksum
-
 
     if check_binary('zx02') == 1:
-        print(f"error: binary 'zx02' not found. Can't build .opk package.")
+        print(f"error: binary 'zx02' not found. Can't build .orx package.")
         return 1
-
-    print("Building package opk ...")
-    if os.path.exists(package_name_opk):
-        os.remove(package_name_opk)
-    try:
-        result = subprocess.run(
-            ["zx02", "-m", "255", package_name_opk_tar, package_name_opk],
-            capture_output=True,
-            text=True,
-            check=True  # Lève une exception si le code de retour ≠ 0
-        )
-        print("Sortie :", result.stdout)
-    except subprocess.CalledProcessError as e:
-        print(f"Error (code {e.returncode}) :")
-        print(e.stderr)
-    except FileNotFoundError:
-        print("error: zx02 tool not found. Please install it to build .opk packages: https://github.com/dmsc/zx02")
 
     print("Building package orx ...")
     if not build_orx(build_folder, package_name_orx):
